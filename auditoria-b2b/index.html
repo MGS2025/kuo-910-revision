@@ -1,0 +1,1322 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Auditoría de Madurez en Seguridad Corporativa · Grupo Kuo 360</title>
+<meta name="description" content="Diagnóstico técnico de madurez en seguridad para empresas. 20 preguntas. Informe ejecutivo con score multidimensional, gap regulatorio y roadmap 12-24m." />
+<link rel="icon" href="isotipo-kuo.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600;700;800&family=Open+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --black: #000000;
+    --black-soft: #1A1A1A;
+    --black-90: #2A2A2A;
+    --kuo-red: #FF0000;
+    --kuo-red-dark: #CC0000;
+    --kuo-red-soft: #FFE5E5;
+    --white: #FFFFFF;
+    --gray-50: #FAFAFA;
+    --gray-100: #F4F4F4;
+    --gray-200: #EAEAEA;
+    --gray-300: #D4D4D4;
+    --gray-500: #737373;
+    --gray-700: #404040;
+    --bg: var(--white);
+    --surface: var(--white);
+    --surface-alt: var(--gray-50);
+    --primary: var(--black);
+    --accent: var(--kuo-red);
+    --text: var(--black);
+    --text-muted: var(--gray-500);
+    --border: var(--gray-200);
+    --shadow-sm: 0 1px 2px rgba(0,0,0,0.04), 0 1px 3px rgba(0,0,0,0.06);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.08), 0 2px 4px rgba(0,0,0,0.05);
+    --shadow-lg: 0 16px 48px rgba(0,0,0,0.12), 0 4px 12px rgba(0,0,0,0.06);
+    --shadow-red: 0 8px 24px rgba(255,0,0,0.18);
+    --max-w: 1180px;
+    --font-display: 'Oswald', 'Arial Narrow', sans-serif;
+    --font-claim:   'Montserrat', -apple-system, sans-serif;
+    --font-body:    'Open Sans', -apple-system, sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--font-body); color: var(--text); background: var(--bg); line-height: 1.6; -webkit-font-smoothing: antialiased; min-height: 100vh; }
+  h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 700; line-height: 1.05; letter-spacing: -0.01em; text-transform: uppercase; }
+  h1 { font-size: clamp(2.2rem, 5vw, 3.8rem); }
+  h2 { font-size: clamp(1.7rem, 3.5vw, 2.6rem); }
+  h3 { font-size: clamp(1.2rem, 2.4vw, 1.5rem); }
+  p { color: var(--text-muted); }
+  a { color: var(--text); text-decoration: none; }
+
+  .view { display: none; min-height: 100vh; }
+  .view.active { display: block; animation: fadeIn .35s ease-out; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  .container { max-width: var(--max-w); margin: 0 auto; padding: 0 24px; }
+
+  /* Top bar */
+  .topbar { background: var(--black); color: var(--white); padding: 16px 0; border-bottom: 4px solid var(--kuo-red); }
+  .topbar .container { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .brand { display: flex; align-items: center; gap: 14px; }
+  .brand-logo { height: 44px; width: auto; display: block; filter: brightness(1.1); }
+  .brand-divider { width: 1px; height: 32px; background: rgba(255,255,255,0.2); }
+  .brand-claim { font-family: var(--font-claim); font-weight: 500; font-size: 0.78rem; letter-spacing: 0.32em; text-transform: uppercase; color: var(--white); }
+  .brand-claim em { color: var(--kuo-red); font-style: normal; font-weight: 700; }
+  .topbar-meta { font-family: var(--font-claim); font-size: .72rem; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .meta-pill { background: rgba(255,255,255,0.08); padding: 5px 12px; border: 1px solid rgba(255,255,255,0.15); letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500; }
+
+  /* Hero */
+  .hero { padding: 96px 0 72px; }
+  .hero-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 64px; align-items: center; }
+  @media (max-width: 880px) { .hero-grid { grid-template-columns: 1fr; gap: 40px; } }
+  .eyebrow { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-claim); font-size: .72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--black); font-weight: 600; margin-bottom: 24px; padding: 8px 14px; background: var(--gray-100); border-left: 3px solid var(--kuo-red); }
+  .eyebrow::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--kuo-red); animation: pulse 2s infinite; }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+  .hero h1 { color: var(--black); margin-bottom: 24px; }
+  .hero h1 em { color: var(--kuo-red); font-style: normal; }
+  .hero-lead { font-family: var(--font-body); font-size: 1.1rem; color: var(--gray-700); margin-bottom: 36px; max-width: 580px; }
+  .hero-stats { display: flex; gap: 32px; flex-wrap: wrap; margin-bottom: 36px; }
+  .hero-stat { display: flex; flex-direction: column; padding-left: 16px; border-left: 2px solid var(--kuo-red); }
+  .hero-stat-value { font-family: var(--font-display); font-size: 1.7rem; color: var(--black); font-weight: 600; line-height: 1; }
+  .hero-stat-label { font-family: var(--font-claim); font-size: .7rem; color: var(--gray-500); letter-spacing: 0.1em; text-transform: uppercase; margin-top: 6px; }
+  .hero-card { background: var(--black); color: var(--white); padding: 36px; box-shadow: var(--shadow-lg); border-top: 4px solid var(--kuo-red); }
+  .hero-card h3 { color: var(--white); margin-bottom: 20px; font-family: var(--font-display); }
+  .hero-card h3::after { content: ''; display: block; width: 40px; height: 3px; background: var(--kuo-red); margin-top: 10px; }
+  .preview-list { list-style: none; }
+  .preview-list li { display: flex; gap: 14px; align-items: flex-start; padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,0.08); font-size: .94rem; color: rgba(255,255,255,0.85); font-family: var(--font-body); }
+  .preview-list li:last-child { border-bottom: none; }
+  .preview-list .check { flex-shrink: 0; width: 22px; height: 22px; background: var(--kuo-red); color: var(--white); display: grid; place-items: center; font-size: 12px; font-weight: 700; }
+  .preview-list strong { color: var(--white); font-weight: 700; }
+
+  /* Buttons */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 12px; font-family: var(--font-claim); font-size: .9rem; font-weight: 700; padding: 16px 32px; border: 2px solid transparent; cursor: pointer; transition: all .2s ease; text-decoration: none; letter-spacing: 0.08em; text-transform: uppercase; }
+  .btn-primary { background: var(--black); color: var(--white); border-color: var(--black); }
+  .btn-primary:hover { background: var(--kuo-red); border-color: var(--kuo-red); transform: translateY(-2px); box-shadow: var(--shadow-red); }
+  .btn-accent { background: var(--kuo-red); color: var(--white); border-color: var(--kuo-red); box-shadow: var(--shadow-red); }
+  .btn-accent:hover { background: var(--kuo-red-dark); border-color: var(--kuo-red-dark); transform: translateY(-2px); }
+  .btn-ghost { background: transparent; color: var(--black); border-color: var(--black); }
+  .btn-ghost:hover { background: var(--black); color: var(--white); }
+  .btn-ghost-light { background: transparent; color: var(--white); border-color: rgba(255,255,255,0.4); }
+  .btn-ghost-light:hover { background: var(--white); color: var(--black); border-color: var(--white); }
+  .btn-large { padding: 20px 40px; font-size: .96rem; }
+  .btn-block { width: 100%; }
+  .btn-arrow::after { content: '→'; font-weight: 400; transition: transform .2s; font-size: 1.1rem; letter-spacing: 0; }
+  .btn-arrow:hover::after { transform: translateX(6px); }
+
+  /* Promesas */
+  .promesas { padding: 96px 0; background: var(--gray-50); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); position: relative; }
+  .promesas::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--kuo-red) 0%, var(--kuo-red) 30%, transparent 30%); }
+  .section-head { text-align: center; max-width: 760px; margin: 0 auto 56px; }
+  .section-head h2 { color: var(--black); margin-bottom: 16px; }
+  .section-head h2 em { color: var(--kuo-red); font-style: normal; }
+  .section-head p { font-size: 1.05rem; }
+  .promesas-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 0; }
+  .promesa { background: var(--white); padding: 28px; transition: all .2s; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .promesa:hover { background: var(--black); color: var(--white); }
+  .promesa:hover .promesa-num { color: var(--kuo-red); }
+  .promesa:hover .promesa-title { color: var(--white); }
+  .promesa:hover .promesa-desc { color: rgba(255,255,255,0.75); }
+  .promesa-num { font-family: var(--font-display); font-size: 0.82rem; color: var(--kuo-red); font-weight: 600; margin-bottom: 12px; letter-spacing: 0.1em; }
+  .promesa-num::after { content: ''; display: inline-block; width: 24px; height: 1px; background: var(--kuo-red); margin-left: 10px; vertical-align: middle; }
+  .promesa-title { font-family: var(--font-display); font-weight: 600; color: var(--black); margin-bottom: 10px; font-size: 1.05rem; text-transform: uppercase; line-height: 1.2; transition: color .2s; }
+  .promesa-desc { font-size: .9rem; color: var(--gray-700); line-height: 1.55; transition: color .2s; }
+
+  /* How */
+  .how { padding: 96px 0; }
+  .how-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: 48px; border: 1px solid var(--border); }
+  @media (max-width: 880px) { .how-steps { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 480px) { .how-steps { grid-template-columns: 1fr; } }
+  .step { background: var(--white); padding: 32px; border-right: 1px solid var(--border); }
+  .step:last-child { border-right: none; }
+  @media (max-width: 880px) {
+    .step:nth-child(2) { border-right: none; }
+    .step:nth-child(1), .step:nth-child(2) { border-bottom: 1px solid var(--border); }
+  }
+  @media (max-width: 480px) { .step { border-right: none; border-bottom: 1px solid var(--border); } .step:last-child { border-bottom: none; } }
+  .step-num { font-family: var(--font-display); font-size: 2.6rem; font-weight: 700; color: var(--kuo-red); line-height: 1; margin-bottom: 16px; display: block; }
+  .step h4 { font-family: var(--font-display); font-size: 1.05rem; color: var(--black); margin-bottom: 8px; text-transform: uppercase; }
+  .step p { font-size: .9rem; }
+
+  /* CTA */
+  .cta-banner { padding: 88px 0; background: var(--black); color: var(--white); text-align: center; position: relative; overflow: hidden; }
+  .cta-banner::before { content: ''; position: absolute; top: -50%; right: -10%; width: 600px; height: 600px; background: radial-gradient(circle, rgba(255,0,0,0.15) 0%, transparent 60%); pointer-events: none; }
+  .cta-banner h2 { color: var(--white); margin-bottom: 18px; position: relative; z-index: 1; }
+  .cta-banner h2 em { color: var(--kuo-red); font-style: normal; }
+  .cta-banner p { color: rgba(255,255,255,0.78); font-size: 1.05rem; margin-bottom: 32px; max-width: 680px; margin-left: auto; margin-right: auto; position: relative; z-index: 1; }
+  .cta-banner .btn { position: relative; z-index: 1; }
+
+  /* Footer */
+  .footer { padding: 56px 0 32px; background: var(--black-soft); color: rgba(255,255,255,0.6); font-size: .85rem; font-family: var(--font-body); }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 40px; }
+  @media (max-width: 760px) { .footer-grid { grid-template-columns: 1fr; } }
+  .footer-grid h5 { color: var(--white); font-size: .82rem; margin-bottom: 14px; font-family: var(--font-claim); font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
+  .footer-grid h5::after { content: ''; display: block; width: 24px; height: 2px; background: var(--kuo-red); margin-top: 8px; }
+  .footer-grid a { color: rgba(255,255,255,0.6); display: block; padding: 5px 0; transition: color .2s; }
+  .footer-grid a:hover { color: var(--kuo-red); }
+  .footer-bottom { margin-top: 40px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.1); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; font-size: .76rem; }
+  .badges { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 12px; }
+  .badge { background: transparent; padding: 4px 10px; font-size: .68rem; color: rgba(255,255,255,0.7); border: 1px solid rgba(255,255,255,0.18); letter-spacing: 0.1em; text-transform: uppercase; font-family: var(--font-claim); }
+
+  /* Quiz */
+  .quiz-shell { min-height: 100vh; display: flex; flex-direction: column; background: var(--gray-50); }
+  .quiz-header { background: var(--white); border-bottom: 1px solid var(--border); border-top: 4px solid var(--kuo-red); padding: 16px 0; }
+  .quiz-header .container { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+  .quiz-progress { flex: 1; max-width: 480px; }
+  .progress-track { height: 6px; background: var(--gray-200); overflow: hidden; }
+  .progress-bar { height: 100%; background: var(--kuo-red); transition: width .35s ease; width: 0%; }
+  .progress-text { font-family: var(--font-claim); font-size: .72rem; color: var(--gray-500); margin-top: 8px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500; }
+  .quiz-back { background: transparent; border: 1px solid var(--border); color: var(--black); font-family: var(--font-claim); cursor: pointer; padding: 10px 16px; font-size: .76rem; display: flex; align-items: center; gap: 8px; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; }
+  .quiz-back:hover { background: var(--black); color: var(--white); border-color: var(--black); }
+  .quiz-back-mini { height: 36px; padding: 0 14px; }
+  .quiz-body { flex: 1; display: grid; place-items: center; padding: 48px 24px; }
+  .question-card { background: var(--white); border: 1px solid var(--border); padding: 56px; max-width: 760px; width: 100%; box-shadow: var(--shadow-md); border-top: 4px solid var(--kuo-red); animation: slideIn .3s ease-out; }
+  @keyframes slideIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+  .question-eyebrow { font-family: var(--font-claim); font-size: .72rem; color: var(--kuo-red); font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; margin-bottom: 16px; }
+  .question-title { font-family: var(--font-display); font-size: 1.7rem; font-weight: 600; color: var(--black); margin-bottom: 12px; line-height: 1.2; text-transform: uppercase; }
+  .question-help { color: var(--gray-700); font-size: .94rem; margin-bottom: 32px; }
+  .options { display: grid; gap: 10px; }
+  .options.cols-2 { grid-template-columns: 1fr 1fr; }
+  @media (max-width: 540px) { .options.cols-2 { grid-template-columns: 1fr; } }
+  .option { background: var(--white); border: 1.5px solid var(--border); padding: 16px 20px; cursor: pointer; font-family: var(--font-body); font-size: .96rem; color: var(--text); text-align: left; transition: all .15s ease; display: flex; align-items: center; gap: 14px; }
+  .option:hover { border-color: var(--black); background: var(--gray-50); }
+  .option.selected { border-color: var(--black); background: var(--black); color: var(--white); }
+  .option.selected .option-letter { background: var(--kuo-red); color: var(--white); }
+  .option-letter { width: 30px; height: 30px; background: var(--gray-100); color: var(--black); display: grid; place-items: center; font-weight: 700; font-size: .85rem; flex-shrink: 0; transition: all .15s; font-family: var(--font-claim); }
+  .quiz-footer { padding: 24px; display: flex; justify-content: space-between; align-items: center; gap: 12px; max-width: var(--max-w); margin: 0 auto; width: 100%; }
+  .quiz-meta { font-family: var(--font-claim); font-size: .7rem; color: var(--gray-500); letter-spacing: 0.1em; text-transform: uppercase; }
+
+  /* Loading */
+  .loading-shell { min-height: 100vh; display: grid; place-items: center; background: var(--black); padding: 24px; color: var(--white); }
+  .loading-card { text-align: center; max-width: 540px; }
+  .loader-ring { width: 88px; height: 88px; border: 3px solid rgba(255,255,255,0.1); border-top-color: var(--kuo-red); border-radius: 50%; animation: spin 1s linear infinite; margin: 0 auto 36px; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .loading-card h3 { color: var(--white); margin-bottom: 12px; font-family: var(--font-display); font-size: 1.5rem; }
+  .loading-card h3 em { color: var(--kuo-red); font-style: normal; }
+  .loading-card > p { color: rgba(255,255,255,0.7); margin-bottom: 36px; }
+  .loading-step { padding: 12px 0; color: rgba(255,255,255,0.4); font-size: .9rem; opacity: 0.5; transition: all .3s; font-family: var(--font-body); display: flex; align-items: center; gap: 12px; justify-content: center; }
+  .loading-step.active { opacity: 1; color: var(--white); font-weight: 500; }
+  .loading-step.done { opacity: 0.55; color: var(--kuo-red); }
+  .loading-step.done::before { content: '✓'; font-weight: 700; color: var(--kuo-red); }
+  .loading-step.active::before { content: '●'; color: var(--kuo-red); animation: pulse 1.2s infinite; }
+
+  /* Email gate */
+  .gate-shell { min-height: 100vh; display: grid; place-items: center; background: var(--gray-50); padding: 40px 24px; }
+  .gate-card { background: var(--white); border: 1px solid var(--border); padding: 56px; max-width: 580px; width: 100%; box-shadow: var(--shadow-md); border-top: 4px solid var(--kuo-red); text-align: center; }
+  .gate-icon { width: 64px; height: 64px; background: var(--black); color: var(--kuo-red); display: grid; place-items: center; margin: 0 auto 24px; }
+  .gate-card h2 { color: var(--black); margin-bottom: 14px; }
+  .gate-card h2 em { color: var(--kuo-red); font-style: normal; }
+  .gate-card > p { margin-bottom: 28px; }
+  .form-row { margin-bottom: 18px; text-align: left; }
+  .form-row label { display: block; font-family: var(--font-claim); font-size: .74rem; font-weight: 600; color: var(--black); margin-bottom: 8px; letter-spacing: 0.1em; text-transform: uppercase; }
+  .form-row input { width: 100%; padding: 14px 16px; font-family: var(--font-body); font-size: 1rem; border: 1.5px solid var(--border); background: var(--white); transition: border-color .15s; }
+  .form-row input:focus { outline: none; border-color: var(--black); }
+  .form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 480px) { .form-grid-2 { grid-template-columns: 1fr; } }
+  .form-check { display: flex; gap: 10px; align-items: flex-start; font-size: .82rem; color: var(--gray-700); margin: 18px 0 28px; text-align: left; }
+  .form-check input { margin-top: 3px; flex-shrink: 0; }
+
+  /* Report */
+  .report-shell { background: var(--gray-50); padding: 48px 0 80px; }
+  .report-hero { background: var(--black); color: var(--white); padding: 56px; margin-bottom: 32px; box-shadow: var(--shadow-lg); position: relative; overflow: hidden; border-top: 6px solid var(--kuo-red); }
+  .report-hero::after { content: ''; position: absolute; right: -120px; top: -120px; width: 400px; height: 400px; background: radial-gradient(circle, rgba(255,0,0,0.18) 0%, transparent 65%); pointer-events: none; }
+  .report-hero-eyebrow { font-family: var(--font-claim); font-size: .74rem; color: var(--kuo-red); letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 12px; font-weight: 700; position: relative; z-index: 1; }
+  .report-hero h2 { color: var(--white); margin-bottom: 10px; position: relative; z-index: 1; font-family: var(--font-display); }
+  .report-meta { font-family: var(--font-claim); font-size: .8rem; color: rgba(255,255,255,0.65); position: relative; z-index: 1; letter-spacing: 0.06em; }
+  .tier-display { margin-top: 36px; display: grid; grid-template-columns: 1fr; gap: 24px; padding: 32px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); border-left: 3px solid var(--kuo-red); position: relative; z-index: 1; }
+  .tier-row { display: grid; grid-template-columns: auto 1fr auto; gap: 24px; align-items: center; }
+  @media (max-width: 600px) { .tier-row { grid-template-columns: 1fr; gap: 16px; text-align: center; } }
+  .tier-num-block { display: flex; flex-direction: column; align-items: center; }
+  .tier-num { font-family: var(--font-display); font-size: 4rem; font-weight: 700; line-height: 1; color: var(--kuo-red); }
+  .tier-of { font-family: var(--font-claim); font-size: .7rem; color: rgba(255,255,255,0.5); margin-top: 6px; letter-spacing: 0.16em; }
+  .tier-info h3 { color: var(--white); font-family: var(--font-display); font-size: 1.6rem; margin-bottom: 6px; text-transform: uppercase; }
+  .tier-info p { color: rgba(255,255,255,0.85); font-family: var(--font-body); font-size: .94rem; }
+  .tier-cmmi {
+    font-family: var(--font-claim); font-size: .72rem; color: var(--white);
+    background: var(--kuo-red); padding: 8px 14px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700;
+    align-self: start;
+  }
+
+  .report-section { background: var(--white); border: 1px solid var(--border); padding: 36px; margin-bottom: 20px; border-left: 4px solid var(--kuo-red); }
+  .report-section h3 { font-family: var(--font-display); font-size: 1.3rem; color: var(--black); margin-bottom: 20px; display: flex; align-items: center; gap: 16px; text-transform: uppercase; }
+  .report-section h3 .num { width: 36px; height: 36px; background: var(--black); color: var(--kuo-red); display: grid; place-items: center; font-size: .95rem; font-weight: 700; font-family: var(--font-display); flex-shrink: 0; }
+
+  /* Maturity bars */
+  .maturity-bars { display: grid; gap: 20px; margin-top: 8px; }
+  .maturity-bar-row { display: grid; grid-template-columns: 220px 1fr auto; gap: 18px; align-items: center; }
+  @media (max-width: 720px) { .maturity-bar-row { grid-template-columns: 1fr; gap: 8px; } .maturity-bar-row > .maturity-bar-score { justify-self: end; } }
+  .maturity-bar-label { font-family: var(--font-claim); font-size: .82rem; font-weight: 600; color: var(--black); letter-spacing: 0.04em; text-transform: uppercase; }
+  .maturity-bar-track { background: var(--gray-100); height: 32px; position: relative; border: 1px solid var(--border); }
+  .maturity-bar-fill { background: var(--black); height: 100%; transition: width .6s ease; position: relative; }
+  .maturity-bar-fill.tier-1 { background: var(--gray-500); }
+  .maturity-bar-fill.tier-2 { background: var(--black); }
+  .maturity-bar-fill.tier-3 { background: var(--black); }
+  .maturity-bar-fill.tier-4 { background: var(--kuo-red); }
+  .maturity-bar-fill.tier-5 { background: var(--kuo-red); }
+  .maturity-bar-track::before, .maturity-bar-track::after { content: ''; position: absolute; top: 0; bottom: 0; width: 1px; background: rgba(0,0,0,0.1); }
+  .maturity-bar-track::before { left: 25%; box-shadow: 80px 0 0 0 rgba(0,0,0,0.1), 160px 0 0 0 rgba(0,0,0,0.1), 240px 0 0 0 rgba(0,0,0,0.1); display: none; }
+  .maturity-marks { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; margin-top: 4px; }
+  .maturity-mark { font-family: var(--font-claim); font-size: .62rem; color: var(--gray-500); letter-spacing: 0.1em; text-transform: uppercase; text-align: center; padding-top: 4px; border-top: 1px solid var(--border); }
+  .maturity-bar-score { font-family: var(--font-display); font-size: 1.4rem; font-weight: 700; color: var(--kuo-red); line-height: 1; min-width: 60px; text-align: right; }
+  .maturity-bar-score small { font-size: .7rem; color: var(--gray-500); font-weight: 400; }
+
+  /* Brechas */
+  .gap-list { list-style: none; }
+  .gap-list li { padding: 18px 0; border-bottom: 1px solid var(--border); display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: flex-start; }
+  .gap-list li:last-child { border-bottom: none; }
+  .gap-icon { width: 40px; height: 40px; background: var(--gray-100); color: var(--black); display: grid; place-items: center; flex-shrink: 0; font-family: var(--font-display); font-weight: 700; font-size: 1.2rem; }
+  .gap-icon.high { background: var(--kuo-red); color: var(--white); }
+  .gap-icon.med { background: var(--black); color: var(--kuo-red); }
+  .gap-icon.low { background: var(--gray-100); color: var(--black); }
+  .gap-title { font-family: var(--font-display); font-weight: 600; color: var(--black); margin-bottom: 6px; font-size: 1.02rem; text-transform: uppercase; }
+  .gap-desc { font-size: .92rem; color: var(--gray-700); margin-bottom: 6px; }
+  .gap-tag { display: inline-block; font-family: var(--font-claim); font-size: .66rem; color: var(--kuo-red); border: 1px solid var(--kuo-red); padding: 2px 8px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600; }
+
+  /* Benchmark */
+  .benchmark { background: var(--gray-50); padding: 24px; border-left: 3px solid var(--kuo-red); margin-top: 8px; }
+  .benchmark p { color: var(--gray-700); margin-bottom: 12px; }
+  .benchmark p:last-child { margin-bottom: 0; }
+  .benchmark strong { color: var(--black); font-family: var(--font-claim); font-weight: 600; }
+
+  /* Roadmap */
+  .roadmap { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 8px; }
+  @media (max-width: 760px) { .roadmap { grid-template-columns: 1fr; } }
+  .horizon { border: 1px solid var(--border); padding: 24px; background: var(--white); position: relative; }
+  .horizon::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--kuo-red); }
+  .horizon-label { font-family: var(--font-claim); font-size: .68rem; color: var(--kuo-red); letter-spacing: 0.18em; text-transform: uppercase; font-weight: 700; margin-bottom: 10px; }
+  .horizon-h { font-family: var(--font-display); color: var(--black); font-size: 1.8rem; margin-bottom: 14px; line-height: 1; }
+  .horizon ul { list-style: none; }
+  .horizon ul li { font-size: .9rem; color: var(--gray-700); padding: 6px 0; padding-left: 18px; position: relative; line-height: 1.5; }
+  .horizon ul li::before { content: '→'; position: absolute; left: 0; color: var(--kuo-red); font-weight: 700; }
+
+  /* KUO fit */
+  .kuo-fit { background: var(--black); color: var(--white); padding: 36px; margin-bottom: 20px; position: relative; overflow: hidden; border-top: 4px solid var(--kuo-red); }
+  .kuo-fit::after { content: ''; position: absolute; top: -60px; right: -60px; width: 240px; height: 240px; background: radial-gradient(circle, rgba(255,0,0,0.18) 0%, transparent 70%); }
+  .kuo-fit h3 { color: var(--white); }
+  .kuo-fit h3 .num { background: var(--kuo-red); color: var(--white); }
+  .kuo-fit > p { color: rgba(255,255,255,0.85); margin-bottom: 18px; position: relative; z-index: 1; }
+  .modules-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; position: relative; z-index: 1; margin-top: 16px; }
+  @media (max-width: 600px) { .modules-grid { grid-template-columns: 1fr; } }
+  .module { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12); border-left: 2px solid var(--kuo-red); padding: 16px; }
+  .module-name { font-family: var(--font-display); font-size: .98rem; color: var(--white); margin-bottom: 4px; text-transform: uppercase; }
+  .module-desc { font-size: .82rem; color: rgba(255,255,255,0.75); line-height: 1.5; }
+  .module.dim { opacity: 0.4; border-left-color: var(--gray-500); }
+  .module.dim .module-name { color: rgba(255,255,255,0.5); }
+
+  /* CTA card */
+  .cta-card { background: var(--white); border: 1px solid var(--border); padding: 40px; text-align: center; margin-top: 16px; border-top: 4px solid var(--kuo-red); }
+  .cta-card h3 { font-family: var(--font-display); color: var(--black); margin-bottom: 10px; text-transform: uppercase; }
+  .cta-card > p { margin-bottom: 28px; }
+  .cta-buttons { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+  .disclaimer { margin-top: 36px; padding: 20px 24px; background: var(--gray-100); border-left: 3px solid var(--gray-500); font-size: .82rem; color: var(--gray-700); line-height: 1.55; font-family: var(--font-body); }
+  .disclaimer strong { color: var(--black); font-family: var(--font-claim); text-transform: uppercase; font-size: .76rem; letter-spacing: 0.1em; }
+
+  /* Banner */
+  .proto-banner { background: var(--kuo-red); color: var(--white); padding: 8px 16px; text-align: center; font-family: var(--font-claim); font-size: .72rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; }
+  .proto-banner a { color: var(--white); text-decoration: underline; margin: 0 4px; }
+</style>
+</head>
+<body>
+
+<div class="proto-banner">
+  Prototipo V01 B2B · Grupo Kuo 360 · Auditoría con IA · Sin envío real
+  <span style="margin-left: 16px; opacity: 0.85; font-size: .68rem;">
+    Demos:
+    <a href="?demo=inicial">Inicial</a>·
+    <a href="?demo=reactivo">Reactivo</a>·
+    <a href="?demo=estructurado">Estructurado</a>·
+    <a href="?demo=critico">Op. Crítico</a>
+  </span>
+</div>
+
+<!-- ===== VIEW: LANDING ===== -->
+<section id="landing" class="view active">
+  <header class="topbar">
+    <div class="container">
+      <div class="brand">
+        <img src="isotipo-kuo.png" alt="Grupo Kuo" class="brand-logo" />
+        <div class="brand-divider"></div>
+        <div class="brand-claim">Auditoría <em>360</em></div>
+      </div>
+      <div class="topbar-meta">
+        <span class="meta-pill">ENS Alto</span>
+        <span class="meta-pill">9 Certificaciones</span>
+        <span class="meta-pill">Univ. Salamanca</span>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow">Para Director de Seguridad · Facility · CISO</div>
+        <h1>Mide la madurez en seguridad de <em>tu empresa</em>. En 7 minutos.</h1>
+        <p class="hero-lead">20 preguntas técnicas. Informe ejecutivo confidencial con score multidimensional, gap regulatorio, benchmark sectorial y roadmap 12-24 meses. Sin venta agresiva. Sin callcenter.</p>
+        <div class="hero-stats">
+          <div class="hero-stat"><span class="hero-stat-value">7'</span><span class="hero-stat-label">en completarlo</span></div>
+          <div class="hero-stat"><span class="hero-stat-value">20</span><span class="hero-stat-label">preguntas técnicas</span></div>
+          <div class="hero-stat"><span class="hero-stat-value">5</span><span class="hero-stat-label">niveles CMMI</span></div>
+          <div class="hero-stat"><span class="hero-stat-value">NDA</span><span class="hero-stat-label">confidencialidad</span></div>
+        </div>
+        <button class="btn btn-accent btn-large btn-arrow" onclick="goToQuiz()">Empezar la auditoría</button>
+      </div>
+      <div class="hero-card">
+        <h3>Qué incluye tu informe ejecutivo</h3>
+        <ul class="preview-list">
+          <li><span class="check">✓</span><span><strong>Score CMMI 1-5</strong> — nivel de madurez global de tu organización</span></li>
+          <li><span class="check">✓</span><span><strong>6 dimensiones evaluadas</strong> — cumplimiento, física, lógica, gobernanza, detección, OT/IT</span></li>
+          <li><span class="check">✓</span><span><strong>Gap regulatorio</strong> — ENS, NIS2, Ley 8/2011, sectoriales</span></li>
+          <li><span class="check">✓</span><span><strong>Benchmark sectorial</strong> — cómo te comparas con tu industria</span></li>
+          <li><span class="check">✓</span><span><strong>Roadmap 12-24 meses</strong> — 3 horizontes con acciones priorizadas</span></li>
+          <li><span class="check">✓</span><span><strong>Encaje Grupo Kuo 360</strong> — módulos aplicables a tu caso</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="promesas">
+    <div class="container">
+      <div class="section-head">
+        <h2>8 compromisos con tu <em>auditoría</em></h2>
+        <p>Sabemos cómo trabaja un Director de Seguridad. No vendemos como un callcenter de alarmas.</p>
+      </div>
+      <div class="promesas-grid" id="promesas-grid"></div>
+    </div>
+  </section>
+
+  <section class="how">
+    <div class="container">
+      <div class="section-head">
+        <h2>Así funciona</h2>
+        <p>Cuatro pasos. Sin atajos. Sin presión.</p>
+      </div>
+      <div class="how-steps">
+        <div class="step"><span class="step-num">01</span><h4>20 preguntas técnicas</h4><p>Sobre tu organización, regulación aplicable, sistemas físicos y lógicos, gobernanza e incidentes.</p></div>
+        <div class="step"><span class="step-num">02</span><h4>Análisis IA + framework KUO</h4><p>Aplicamos el KUO Security Maturity Model (CMMI 1-5) cruzado con benchmarks de tu sector.</p></div>
+        <div class="step"><span class="step-num">03</span><h4>Informe ejecutivo PDF</h4><p>15-20 páginas. Confidencial. En tu email en menos de 5 minutos. Lo lees con calma.</p></div>
+        <div class="step"><span class="step-num">04</span><h4>Sesión 60 min opcional</h4><p>Si quieres, agendas una sesión con un consultor senior — solo si tú lo pides.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-banner">
+    <div class="container">
+      <h2>Empieza tu auditoría <em>360</em></h2>
+      <p>20 preguntas. 7 minutos. Informe ejecutivo confidencial. Sin venta agresiva.</p>
+      <button class="btn btn-accent btn-large btn-arrow" onclick="goToQuiz()">Empezar · 7 min</button>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h5>Grupo Kuo 360</h5>
+          <p style="color: rgba(255,255,255,0.6); font-size: .88rem; margin-bottom: 14px; line-height: 1.6;">Holding español de seguridad y facility con +1.500 empleados, ENS Alto, 9 certificaciones y stack tecnológico propio (TruePort · SkyWatch · Sentinel · Realbotix). Único en top-10 con tecnología propia + ENS Alto.</p>
+          <div class="badges">
+            <span class="badge">ENS Alto</span>
+            <span class="badge">ISO 9001</span>
+            <span class="badge">ISO 27001</span>
+            <span class="badge">ISO 14001</span>
+            <span class="badge">ISO 45001</span>
+            <span class="badge">UNE 17483</span>
+            <span class="badge">UNE 18788</span>
+          </div>
+        </div>
+        <div>
+          <h5>Compañía</h5>
+          <a href="#">Sobre Grupo Kuo</a>
+          <a href="#">KUO 360 / 360 Critical</a>
+          <a href="#">Casos de éxito</a>
+          <a href="#">Stack tecnológico</a>
+        </div>
+        <div>
+          <h5>Legal</h5>
+          <a href="#">NDA estándar</a>
+          <a href="#">Política privacidad</a>
+          <a href="#">Tratamiento datos</a>
+          <a href="#">DPO</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Grupo Kuo · kuospain.com</span>
+        <span>comercial@kuospain.com</span>
+      </div>
+    </div>
+  </footer>
+</section>
+
+<!-- ===== VIEW: QUIZ ===== -->
+<section id="quiz" class="view">
+  <div class="quiz-shell">
+    <div class="quiz-header">
+      <div class="container">
+        <div class="brand">
+          <img src="isotipo-kuo.png" alt="Grupo Kuo" class="brand-logo" style="height: 36px;" />
+          <div class="brand-divider"></div>
+          <div class="brand-claim" style="font-size: .68rem;">Auditoría 360</div>
+        </div>
+        <div class="quiz-progress">
+          <div class="progress-track"><div class="progress-bar" id="progress-bar"></div></div>
+          <div class="progress-text" id="progress-text">Pregunta 1 de 20</div>
+        </div>
+        <button class="quiz-back quiz-back-mini" onclick="goToLanding()">← Salir</button>
+      </div>
+    </div>
+    <div class="quiz-body">
+      <div class="question-card" id="question-card"></div>
+    </div>
+    <div class="quiz-footer">
+      <button class="btn btn-ghost" id="prev-btn" onclick="prevQuestion()">← Anterior</button>
+      <span class="quiz-meta">Tus respuestas son confidenciales · NDA estándar</span>
+      <button class="btn btn-primary" id="next-btn" onclick="nextQuestion()" disabled>Siguiente →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== VIEW: LOADING ===== -->
+<section id="loading" class="view">
+  <div class="loading-shell">
+    <div class="loading-card">
+      <div class="loader-ring"></div>
+      <h3>Aplicando <em>KUO Security Maturity Model</em></h3>
+      <p>Procesando 20 respuestas y cruzando con benchmarks sectoriales.</p>
+      <div class="loading-step" id="ls-1">Calculando score por dimensión (CMMI 1-5)</div>
+      <div class="loading-step" id="ls-2">Cruzando con marcos regulatorios aplicables</div>
+      <div class="loading-step" id="ls-3">Comparando con benchmark de tu sector</div>
+      <div class="loading-step" id="ls-4">Identificando brechas críticas priorizadas</div>
+      <div class="loading-step" id="ls-5">Generando roadmap 12-24 meses + encaje Grupo Kuo 360</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== VIEW: EMAIL GATE ===== -->
+<section id="emailgate" class="view">
+  <div class="gate-shell">
+    <div class="gate-card">
+      <div class="gate-icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="4" width="20" height="16"/><path d="M22 7l-10 7L2 7"/></svg>
+      </div>
+      <h2>Informe ejecutivo <em>listo</em></h2>
+      <p>Para enviártelo confidencial a tu email corporativo. Sin llamadas. Sin comerciales.</p>
+      <form id="email-form" onsubmit="submitEmail(event)">
+        <div class="form-grid-2">
+          <div class="form-row">
+            <label for="name-input">Nombre</label>
+            <input type="text" id="name-input" placeholder="Nombre" required />
+          </div>
+          <div class="form-row">
+            <label for="role-input">Cargo</label>
+            <input type="text" id="role-input" placeholder="Director de Seguridad" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <label for="email-input">Email corporativo</label>
+          <input type="email" id="email-input" placeholder="nombre@empresa.com" required />
+        </div>
+        <div class="form-row">
+          <label for="company-input">Empresa</label>
+          <input type="text" id="company-input" placeholder="Nombre de la empresa" required />
+        </div>
+        <div class="form-check">
+          <input type="checkbox" id="gdpr" required />
+          <label for="gdpr" style="margin: 0; font-weight: 400; text-transform: none; letter-spacing: 0; font-size: .85rem; font-family: var(--font-body);">Acepto el envío de mi informe y el tratamiento confidencial de las respuestas bajo NDA estándar de Grupo Kuo. Puedo solicitar borrado en cualquier momento.</label>
+        </div>
+        <button type="submit" class="btn btn-accent btn-block btn-large btn-arrow">Enviar mi informe</button>
+        <p style="font-size: .74rem; color: var(--gray-500); margin-top: 14px; font-family: var(--font-claim); letter-spacing: 0.06em; text-transform: uppercase; font-weight: 500;">Confidencial · NDA · Sin venta agresiva</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ===== VIEW: REPORT ===== -->
+<section id="report" class="view">
+  <header class="topbar">
+    <div class="container">
+      <div class="brand">
+        <img src="isotipo-kuo.png" alt="Grupo Kuo" class="brand-logo" />
+        <div class="brand-divider"></div>
+        <div class="brand-claim">Informe <em>Ejecutivo</em></div>
+      </div>
+      <button class="btn btn-ghost-light" onclick="goToLanding()" style="padding: 10px 20px; font-size: .76rem;">← Volver al inicio</button>
+    </div>
+  </header>
+  <div class="report-shell">
+    <div class="container" id="report-content"></div>
+  </div>
+</section>
+
+<script>
+/* ============================================================
+   PROMESAS B2B · 8 compromisos
+   ============================================================ */
+const PROMESAS = [
+  { num: '01', title: 'Confidencialidad NDA', desc: 'Tus respuestas se tratan bajo NDA estándar Grupo Kuo. Borrado a petición en 7 días.' },
+  { num: '02', title: 'Sin venta agresiva', desc: 'El informe es para ti. El consultor solo entra si tú lo agendas. Sin callcenter.' },
+  { num: '03', title: 'Marco propietario auditado', desc: 'KUO Security Maturity Model construido en colaboración con la Universidad de Salamanca.' },
+  { num: '04', title: 'Benchmark sectorial real', desc: 'Comparamos con datos agregados reales de tu vertical. No genéricos.' },
+  { num: '05', title: 'Roadmap accionable', desc: '3 horizontes (3-6m / 12m / 24m) con acciones concretas y rangos de inversión.' },
+  { num: '06', title: 'Stack tecnológico propio', desc: 'TruePort + SkyWatch + Sentinel + Realbotix. Único top-10 ES con tecnología propia.' },
+  { num: '07', title: 'ENS Alto + 9 certificaciones', desc: 'Pocas empresas en España al mismo nivel de cumplimiento documental.' },
+  { num: '08', title: 'Consultor senior dedicado', desc: 'Si avanzas, te asignamos un único interlocutor senior. No equipos rotativos.' }
+];
+
+/* ============================================================
+   QUESTIONS B2B · 20 preguntas en 6 bloques
+   weight: por dimensión (cmpl, fis, log, gov, det, oti) en escala 1-5
+   ============================================================ */
+const QUESTIONS = [
+  // Bloque 1 · Tu organización
+  { id: 'sector', eyebrow: 'Tu organización · 1 de 3', title: '¿En qué sector opera tu empresa?', help: 'El sector marca el benchmark que aplicaremos en tu informe.', type: 'choice',
+    options: [
+      { v: 'energia',     label: 'Energía / Utilities' },
+      { v: 'financiero',  label: 'Financiero / Bancario' },
+      { v: 'salud',       label: 'Salud / Sanitario' },
+      { v: 'industrial',  label: 'Industrial / Manufactura' },
+      { v: 'logistico',   label: 'Logístico / Transporte' },
+      { v: 'retail',      label: 'Retail / Comercio' },
+      { v: 'tech',        label: 'Tecnológico / SaaS' },
+      { v: 'publico',     label: 'Sector público / Administración' },
+      { v: 'otros',       label: 'Otros' }
+    ]
+  },
+  { id: 'empleados', eyebrow: 'Tu organización · 2 de 3', title: '¿Cuántos empleados tiene tu organización?', help: 'Aproximado a nivel grupo en España.', type: 'choice',
+    options: [
+      { v: '<100',     label: 'Menos de 100' },
+      { v: '100-500',  label: 'Entre 100 y 500' },
+      { v: '500-2000', label: 'Entre 500 y 2.000' },
+      { v: '2000+',    label: 'Más de 2.000' }
+    ]
+  },
+  { id: 'instalaciones', eyebrow: 'Tu organización · 3 de 3', title: '¿Cuántas instalaciones físicas necesitas proteger?', help: 'Sedes, plantas, almacenes, oficinas, centros de proceso.', type: 'choice',
+    options: [
+      { v: '1',     label: 'Una sola instalación' },
+      { v: '2-5',   label: 'Entre 2 y 5' },
+      { v: '6-20',  label: 'Entre 6 y 20' },
+      { v: '20+',   label: 'Más de 20' }
+    ]
+  },
+
+  // Bloque 2 · Marco regulatorio
+  { id: 'pic', eyebrow: 'Marco regulatorio · 1 de 3', title: '¿Sois operador de servicios esenciales (Ley 8/2011 PIC)?', help: 'Operadores críticos en energía, agua, transporte, financiero, sanitario, nuclear, telecom, espacial.', type: 'choice',
+    options: [
+      { v: 'si',     label: 'Sí, somos operador crítico designado',     weight: { cmpl: 5 } },
+      { v: 'parcial',label: 'Parcialmente / por algunos servicios',     weight: { cmpl: 4 } },
+      { v: 'no',     label: 'No aplica',                                 weight: { cmpl: 3 } },
+      { v: 'nose',   label: 'No estoy seguro',                           weight: { cmpl: 1 } }
+    ]
+  },
+  { id: 'ens', eyebrow: 'Marco regulatorio · 2 de 3', title: '¿Qué nivel de Esquema Nacional de Seguridad (ENS) os aplica?', help: 'ENS aplica a sector público y a sus contratistas/proveedores.', type: 'choice',
+    options: [
+      { v: 'alto',     label: 'ENS Alto certificado',     weight: { cmpl: 5 } },
+      { v: 'medio',    label: 'ENS Medio certificado',    weight: { cmpl: 4 } },
+      { v: 'basico',   label: 'ENS Básico certificado',   weight: { cmpl: 3 } },
+      { v: 'aplicasin',label: 'Aplica pero no certificamos', weight: { cmpl: 2 } },
+      { v: 'noaplica', label: 'No nos aplica',            weight: { cmpl: 3 } }
+    ]
+  },
+  { id: 'nis2', eyebrow: 'Marco regulatorio · 3 de 3', title: '¿Cómo os afecta NIS2?', help: 'Directiva europea de ciberseguridad en vigor desde octubre 2024.', type: 'choice',
+    options: [
+      { v: 'esencial',  label: 'Somos entidad esencial',           weight: { cmpl: 5 } },
+      { v: 'importante',label: 'Somos entidad importante',          weight: { cmpl: 4 } },
+      { v: 'cadena',    label: 'Aplica por cadena de suministro',  weight: { cmpl: 3 } },
+      { v: 'no',        label: 'No nos aplica',                    weight: { cmpl: 3 } },
+      { v: 'nose',      label: 'No estoy seguro',                  weight: { cmpl: 1 } }
+    ]
+  },
+
+  // Bloque 3 · Seguridad física
+  { id: 'vigilancia', eyebrow: 'Seguridad física · 1 de 5', title: '¿Cómo es tu modelo de vigilancia presencial?', help: 'Vigilantes jurados / agentes de seguridad.', type: 'choice',
+    options: [
+      { v: 'mixta',          label: 'Vigilancia interna + apoyo externo',   weight: { fis: 4 } },
+      { v: 'subcontratada',  label: 'Vigilancia subcontratada externa',     weight: { fis: 3 } },
+      { v: 'interna',        label: 'Vigilancia 100% interna',              weight: { fis: 4 } },
+      { v: 'sin',            label: 'Sin vigilancia presencial',            weight: { fis: 1 } }
+    ]
+  },
+  { id: 'alarma', eyebrow: 'Seguridad física · 2 de 5', title: '¿Qué cobertura tienen tus sistemas de alarma e intrusión?', help: 'Sensores, detectores, paneles, conexión.', type: 'choice',
+    options: [
+      { v: 'completo_cert', label: 'Completo y certificado UNE-EN 50131',   weight: { fis: 5 } },
+      { v: 'completo',      label: 'Completo pero sin certificación grado', weight: { fis: 3 } },
+      { v: 'parcial',       label: 'Parcial / solo zonas críticas',          weight: { fis: 2 } },
+      { v: 'sin',           label: 'Sin sistemas de alarma',                 weight: { fis: 1 } }
+    ]
+  },
+  { id: 'accesos', eyebrow: 'Seguridad física · 3 de 5', title: '¿Qué sistema de control de accesos utilizáis?', help: 'Para empleados, visitas, vehículos, mercancía.', type: 'choice',
+    options: [
+      { v: 'multifactor', label: 'Multi-factor (tarjeta + biometría + LPR)',weight: { fis: 5 } },
+      { v: 'biometrico',  label: 'Biométrico o tarjeta corporativa',         weight: { fis: 4 } },
+      { v: 'tarjeta',     label: 'Tarjeta o llavero RFID',                   weight: { fis: 3 } },
+      { v: 'manual',      label: 'Control manual / vigilante',               weight: { fis: 2 } },
+      { v: 'sin',         label: 'Sin control formalizado',                  weight: { fis: 1 } }
+    ]
+  },
+  { id: 'cctv', eyebrow: 'Seguridad física · 4 de 5', title: '¿Qué tipo de CCTV tenéis instalado?', help: 'Sistema de cámaras y video-vigilancia.', type: 'choice',
+    options: [
+      { v: 'ip_ia',       label: 'IP con analítica IA (video-verificación)', weight: { fis: 5, det: 5 } },
+      { v: 'ip_basico',   label: 'IP / red sin IA',                          weight: { fis: 3, det: 3 } },
+      { v: 'analogico',   label: 'CCTV analógico / DVR antiguo',             weight: { fis: 2, det: 2 } },
+      { v: 'sin',         label: 'Sin CCTV',                                  weight: { fis: 1, det: 1 } }
+    ]
+  },
+  { id: 'cra', eyebrow: 'Seguridad física · 5 de 5', title: '¿Tenéis Central Receptora de Alarmas (CRA) conectada?', help: 'CRA propia, externa o sin conexión.', type: 'choice',
+    options: [
+      { v: 'propia',     label: 'CRA propia certificada (UNE-EN 50518)',    weight: { fis: 5, det: 5 } },
+      { v: 'externa_c',  label: 'CRA externa certificada',                  weight: { fis: 4, det: 4 } },
+      { v: 'externa_sc', label: 'CRA externa sin certificación grado',      weight: { fis: 3, det: 3 } },
+      { v: 'sin',        label: 'Sin CRA / solo alarma local',              weight: { fis: 1, det: 1 } }
+    ]
+  },
+
+  // Bloque 4 · Seguridad lógica
+  { id: 'soc', eyebrow: 'Seguridad lógica · 1 de 3', title: '¿Cómo es vuestro equipo de ciberseguridad?', help: 'SOC = Security Operations Center · MSSP = Managed Security Service Provider.', type: 'choice',
+    options: [
+      { v: 'soc_24x7',   label: 'SOC interno 24x7',                weight: { log: 5, det: 5 } },
+      { v: 'soc_mixto',  label: 'SOC mixto (interno + MSSP)',      weight: { log: 4, det: 4 } },
+      { v: 'mssp',       label: 'MSSP externo gestionado',         weight: { log: 3, det: 3 } },
+      { v: 'parcial',    label: 'Equipo IT con responsabilidad parcial', weight: { log: 2, det: 2 } },
+      { v: 'sin',        label: 'Sin equipo dedicado',             weight: { log: 1, det: 1 } }
+    ]
+  },
+  { id: 'otit', eyebrow: 'Seguridad lógica · 2 de 3', title: '¿Tenéis convergencia OT/IT?', help: 'OT = sistemas operacionales (SCADA, PLCs, sensores físicos). IT = sistemas de información.', type: 'choice',
+    options: [
+      { v: 'total',     label: 'Convergencia total · gobierno común',  weight: { oti: 5 } },
+      { v: 'parcial',   label: 'Convergencia parcial',                  weight: { oti: 3 } },
+      { v: 'sin',       label: 'OT e IT en silos separados',           weight: { oti: 2 } },
+      { v: 'noaplica',  label: 'No tenemos OT relevante',              weight: { oti: 3 } }
+    ]
+  },
+  { id: 'madurez_ciber', eyebrow: 'Seguridad lógica · 3 de 3', title: '¿Cómo valorarías la madurez ciber de tu organización?', help: 'Autoevaluación honesta. Influye en el benchmark.', type: 'choice',
+    options: [
+      { v: '5_optimizado',  label: 'Optimizado · medimos y mejoramos continuamente', weight: { log: 5 } },
+      { v: '4_predictivo',  label: 'Predictivo · KPIs, alertas, threat intel',       weight: { log: 4 } },
+      { v: '3_estructurado',label: 'Estructurado · políticas y controles formales',  weight: { log: 3 } },
+      { v: '2_reactivo',    label: 'Reactivo · respondemos a incidentes',             weight: { log: 2 } },
+      { v: '1_inicial',     label: 'Inicial · ad-hoc, sin procesos',                  weight: { log: 1 } }
+    ]
+  },
+
+  // Bloque 5 · Gobernanza
+  { id: 'director', eyebrow: 'Gobernanza · 1 de 3', title: '¿Tenéis Director de Seguridad designado?', help: 'O equivalente: CSO, Head of Security, Responsable de Seguridad.', type: 'choice',
+    options: [
+      { v: 'dedicado',   label: 'Sí · Director de Seguridad dedicado a tiempo completo', weight: { gov: 5 } },
+      { v: 'compartido', label: 'Sí · pero con otras responsabilidades',                  weight: { gov: 3 } },
+      { v: 'externo',    label: 'Externalizado a tercero',                                weight: { gov: 3 } },
+      { v: 'no',         label: 'No designado',                                            weight: { gov: 1 } }
+    ]
+  },
+  { id: 'comite', eyebrow: 'Gobernanza · 2 de 3', title: '¿Existe Comité de Seguridad o Crisis activo?', help: 'Reuniones formales con representación cross-funcional.', type: 'choice',
+    options: [
+      { v: 'formal',  label: 'Sí · formal y periódico (mensual/trimestral)', weight: { gov: 5 } },
+      { v: 'adhoc',   label: 'Sí · ad hoc cuando hay incidente',              weight: { gov: 3 } },
+      { v: 'no',      label: 'No existe',                                      weight: { gov: 1 } }
+    ]
+  },
+  { id: 'auditoria_externa', eyebrow: 'Gobernanza · 3 de 3', title: '¿Habéis tenido auditoría externa de seguridad los últimos 24 meses?', help: 'Auditoría de tercera parte (no autoauditoría).', type: 'choice',
+    options: [
+      { v: 'completa', label: 'Sí · auditoría integral completa',  weight: { gov: 5 } },
+      { v: 'parcial',  label: 'Sí · pero parcial (solo ciber u OT)', weight: { gov: 3 } },
+      { v: 'no',       label: 'No',                                   weight: { gov: 1 } }
+    ]
+  },
+
+  // Bloque 6 · Estado actual y objetivos
+  { id: 'incidentes_fis', eyebrow: 'Estado actual · 1 de 3', title: '¿Cuántos incidentes físicos relevantes habéis tenido los últimos 12 meses?', help: 'Intrusiones, robos, sabotajes, agresiones, accesos no autorizados.', type: 'choice',
+    options: [
+      { v: '0',     label: '0 incidentes',         weight: { det: 5 } },
+      { v: '1-3',   label: 'Entre 1 y 3',          weight: { det: 4 } },
+      { v: '4-10',  label: 'Entre 4 y 10',         weight: { det: 2 } },
+      { v: '10+',   label: 'Más de 10',            weight: { det: 1 } }
+    ]
+  },
+  { id: 'incidentes_ciber', eyebrow: 'Estado actual · 2 de 3', title: '¿Cuántos incidentes ciber relevantes habéis tenido los últimos 12 meses?', help: 'Intentos de phishing efectivos, malware, ransomware, fugas de datos.', type: 'choice',
+    options: [
+      { v: '0',     label: '0 incidentes',         weight: { det: 5, log: 5 } },
+      { v: '1-3',   label: 'Entre 1 y 3',          weight: { det: 4, log: 3 } },
+      { v: '4-10',  label: 'Entre 4 y 10',         weight: { det: 2, log: 2 } },
+      { v: '10+',   label: 'Más de 10',            weight: { det: 1, log: 1 } }
+    ]
+  },
+  { id: 'objetivo', eyebrow: 'Estado actual · 3 de 3', title: '¿Cuál es vuestro objetivo prioritario en seguridad para los próximos 12 meses?', help: 'Solo uno · el más importante. Influye en el roadmap.', type: 'choice',
+    options: [
+      { v: 'compliance',    label: 'Compliance regulatorio (ENS, NIS2, sectorial)' },
+      { v: 'reducir',       label: 'Reducir frecuencia y gravedad de incidentes' },
+      { v: 'modernizacion', label: 'Modernización tecnológica del stack' },
+      { v: 'eficiencia',    label: 'Eficiencia coste / consolidar proveedores' },
+      { v: 'expansion',     label: 'Expansión de cobertura a nuevas instalaciones' }
+    ]
+  }
+];
+
+/* STATE */
+let currentQ = 0;
+const answers = {};
+
+/* RENDER */
+function renderPromesas() {
+  const grid = document.getElementById('promesas-grid');
+  grid.innerHTML = PROMESAS.map(p => `
+    <div class="promesa">
+      <div class="promesa-num">Nº ${p.num}</div>
+      <div class="promesa-title">${p.title}</div>
+      <div class="promesa-desc">${p.desc}</div>
+    </div>
+  `).join('');
+}
+
+function renderQuestion() {
+  const q = QUESTIONS[currentQ];
+  const card = document.getElementById('question-card');
+  let html = `
+    <div class="question-eyebrow">${q.eyebrow}</div>
+    <h2 class="question-title">${q.title}</h2>
+    <p class="question-help">${q.help}</p>
+  `;
+
+  if (q.type === 'choice') {
+    const useTwo = q.options.length === 4 && q.options.every(o => o.label.length < 50);
+    html += `<div class="options ${useTwo ? 'cols-2' : ''}">`;
+    q.options.forEach((opt, i) => {
+      const letter = String.fromCharCode(65 + i);
+      const isSel = answers[q.id] === opt.v;
+      html += `
+        <button class="option ${isSel ? 'selected' : ''}" onclick="selectOption('${q.id}', '${opt.v}')">
+          <span class="option-letter">${letter}</span>
+          <span>${opt.label}</span>
+        </button>
+      `;
+    });
+    html += `</div>`;
+  }
+
+  card.innerHTML = html;
+
+  const pct = ((currentQ + 1) / QUESTIONS.length) * 100;
+  document.getElementById('progress-bar').style.width = pct + '%';
+  document.getElementById('progress-text').textContent = `Pregunta ${currentQ + 1} de ${QUESTIONS.length}`;
+  document.getElementById('prev-btn').disabled = currentQ === 0;
+  const nextBtn = document.getElementById('next-btn');
+  nextBtn.disabled = !(q.id in answers);
+  nextBtn.textContent = currentQ === QUESTIONS.length - 1 ? 'Generar mi informe →' : 'Siguiente →';
+}
+
+function selectOption(qid, value) {
+  answers[qid] = value;
+  renderQuestion();
+}
+
+function nextQuestion() {
+  if (currentQ < QUESTIONS.length - 1) { currentQ++; renderQuestion(); }
+  else { goToLoading(); }
+}
+
+function prevQuestion() {
+  if (currentQ > 0) { currentQ--; renderQuestion(); }
+}
+
+/* NAVIGATION */
+function showView(id) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'instant' });
+}
+
+function goToLanding() { showView('landing'); currentQ = 0; }
+function goToQuiz() { showView('quiz'); currentQ = 0; renderQuestion(); }
+function goToLoading() { showView('loading'); runLoadingSequence(); }
+function goToEmailGate() { showView('emailgate'); }
+function goToReport() { showView('report'); renderReport(); }
+
+function runLoadingSequence() {
+  const steps = ['ls-1', 'ls-2', 'ls-3', 'ls-4', 'ls-5'];
+  steps.forEach(s => { const el = document.getElementById(s); el.classList.remove('active', 'done'); });
+  let idx = 0;
+  function tick() {
+    if (idx > 0) document.getElementById(steps[idx-1]).classList.replace('active', 'done');
+    if (idx < steps.length) {
+      document.getElementById(steps[idx]).classList.add('active');
+      idx++;
+      setTimeout(tick, 800);
+    } else {
+      setTimeout(goToEmailGate, 700);
+    }
+  }
+  tick();
+}
+
+function submitEmail(e) {
+  e.preventDefault();
+  answers._name    = document.getElementById('name-input').value;
+  answers._role    = document.getElementById('role-input').value;
+  answers._email   = document.getElementById('email-input').value;
+  answers._company = document.getElementById('company-input').value;
+  goToReport();
+}
+
+/* ============================================================
+   SCORING multidimensional
+   6 dimensiones, cada una 1-5 (CMMI-like)
+   ============================================================ */
+const DIMENSIONS = [
+  { key: 'cmpl', label: 'Cumplimiento regulatorio' },
+  { key: 'fis',  label: 'Seguridad física' },
+  { key: 'log',  label: 'Seguridad lógica / ciber' },
+  { key: 'gov',  label: 'Gobernanza y procesos' },
+  { key: 'det',  label: 'Detección y respuesta' },
+  { key: 'oti',  label: 'Convergencia OT/IT' }
+];
+
+function calculateScore() {
+  const sums = {}, counts = {};
+  DIMENSIONS.forEach(d => { sums[d.key] = 0; counts[d.key] = 0; });
+
+  QUESTIONS.forEach(q => {
+    if (q.type === 'choice' && q.options) {
+      const ans = answers[q.id];
+      const opt = q.options.find(o => o.v === ans);
+      if (opt && opt.weight) {
+        Object.entries(opt.weight).forEach(([dim, val]) => {
+          sums[dim] += val;
+          counts[dim] += 1;
+        });
+      }
+    }
+  });
+
+  const scores = {};
+  DIMENSIONS.forEach(d => {
+    scores[d.key] = counts[d.key] > 0 ? (sums[d.key] / counts[d.key]) : 0;
+  });
+
+  // Global = promedio ponderado simple
+  const validDims = DIMENSIONS.filter(d => counts[d.key] > 0);
+  const global = validDims.reduce((a, d) => a + scores[d.key], 0) / validDims.length;
+
+  let tier, tierLabel, tierMsg;
+  if (global < 1.8) {
+    tier = 1; tierLabel = 'Inicial';
+    tierMsg = 'Tu organización opera con procesos ad-hoc y sin formalización. Hay oportunidades de mejora con impacto inmediato.';
+  } else if (global < 2.6) {
+    tier = 2; tierLabel = 'Reactivo';
+    tierMsg = 'Vuestros procesos responden a incidentes pero sin estructura preventiva consolidada. Hay base para evolucionar.';
+  } else if (global < 3.4) {
+    tier = 3; tierLabel = 'Estructurado';
+    tierMsg = 'Tenéis políticas y controles formales, lo cual os pone en la media superior del sector. El siguiente salto está en métricas y predicción.';
+  } else if (global < 4.2) {
+    tier = 4; tierLabel = 'Predictivo';
+    tierMsg = 'Madurez avanzada: medís, anticipáis y mejoráis. Hay margen para optimización continua y cobertura de casos extremos.';
+  } else {
+    tier = 5; tierLabel = 'Optimizado';
+    tierMsg = 'Estáis en el top del benchmark sectorial. La auditoría confirma una operación de seguridad de referencia.';
+  }
+
+  return { scores, global, tier, tierLabel, tierMsg };
+}
+
+/* ============================================================
+   GAPS · brechas críticas detectadas
+   ============================================================ */
+function generateGaps() {
+  const g = [];
+
+  // Gap regulatorio crítico
+  if ((answers.pic === 'si' || answers.pic === 'parcial') && answers.ens !== 'alto') {
+    g.push({ level: 'high', tag: 'Compliance', title: 'Operador crítico sin ENS Alto certificado', desc: 'La Ley 8/2011 PIC obliga a que los operadores de servicios esenciales certifiquen ENS en categoría Alta. La no conformidad puede derivar en sanciones y exclusión de contratación pública.' });
+  }
+  if (answers.nis2 === 'esencial' && (answers.soc === 'sin' || answers.soc === 'parcial')) {
+    g.push({ level: 'high', tag: 'NIS2', title: 'Entidad esencial NIS2 sin SOC dedicado', desc: 'NIS2 exige capacidad de detección y respuesta 24x7 para entidades esenciales. Operar sin SOC interno o MSSP gestionado expone a sanciones de hasta 10 M € o 2% facturación.' });
+  }
+  if (answers.nis2 === 'importante' && answers.soc === 'sin') {
+    g.push({ level: 'high', tag: 'NIS2', title: 'Entidad importante NIS2 sin equipo de respuesta', desc: 'Aunque las exigencias son menores que para entidades esenciales, NIS2 obliga a tener capacidades mínimas de detección y notificación de incidentes en 24-72h.' });
+  }
+
+  // Gap física
+  if (answers.alarma === 'sin' || answers.alarma === 'parcial') {
+    g.push({ level: 'high', tag: 'Física', title: 'Cobertura de alarmas insuficiente', desc: 'Las instalaciones críticas requieren detección perimetral e interior con grado certificado UNE-EN 50131. La cobertura parcial deja zonas ciegas explotables.' });
+  }
+  if (answers.cra === 'sin') {
+    g.push({ level: 'high', tag: 'Acuda', title: 'Sin Central Receptora de Alarmas conectada', desc: 'Una alarma sin CRA solo hace ruido. La acuda profesional 24x7 con SLA medido es lo que realmente disuade y resuelve incidentes.' });
+  }
+  if (answers.cra === 'externa_sc') {
+    g.push({ level: 'med', tag: 'Acuda', title: 'CRA externa sin certificación de grado', desc: 'Recomendamos CRA con certificación UNE-EN 50518 grado 3 o superior. La no certificación afecta a auditorías y a la respuesta efectiva en eventos críticos.' });
+  }
+  if (answers.accesos === 'sin' || answers.accesos === 'manual') {
+    g.push({ level: 'med', tag: 'Acceso', title: 'Control de accesos sin trazabilidad', desc: 'Sin control con registro auditable, las investigaciones post-incidente son inviables. Multi-factor (tarjeta + biometría) es estándar para instalaciones medianas-grandes.' });
+  }
+  if (answers.cctv === 'analogico' || answers.cctv === 'sin') {
+    g.push({ level: 'med', tag: 'Vídeo', title: 'CCTV obsoleto o ausente', desc: 'CCTV IP con analítica IA reduce el tiempo de detección y el número de falsas alarmas. Es la base para video-verificación con la CRA.' });
+  }
+
+  // Gap lógica
+  if (answers.soc === 'sin' && answers.empleados !== '<100') {
+    g.push({ level: 'high', tag: 'Ciber', title: 'Sin equipo ciber dedicado en organización con tamaño relevante', desc: 'A partir de 100 empleados el riesgo ciber requiere capacidad mínima formalizada. Como mínimo, contratación de MSSP con SOC compartido.' });
+  }
+  if (answers.otit === 'sin' && (answers.sector === 'energia' || answers.sector === 'industrial' || answers.sector === 'logistico' || answers.sector === 'salud')) {
+    g.push({ level: 'high', tag: 'OT/IT', title: 'OT e IT en silos en sector de OT crítico', desc: 'En sectores con OT relevante (energía, industrial, logístico, salud), la falta de convergencia OT/IT es uno de los gaps de mayor riesgo: el ciber-OT puede paralizar la operación.' });
+  }
+
+  // Gap gobernanza
+  if (answers.director === 'no' && answers.empleados !== '<100') {
+    g.push({ level: 'high', tag: 'Gobernanza', title: 'Sin Director de Seguridad designado', desc: 'A partir de 100 empleados, la ausencia de un responsable formal de seguridad limita la coordinación y la rendición de cuentas. Imprescindible para certificaciones.' });
+  }
+  if (answers.comite === 'no') {
+    g.push({ level: 'med', tag: 'Gobernanza', title: 'Sin Comité de Seguridad / Crisis activo', desc: 'El Comité es el órgano que prioriza inversiones, valida políticas y coordina respuesta a incidentes. Su ausencia es señal de madurez baja.' });
+  }
+  if (answers.auditoria_externa === 'no') {
+    g.push({ level: 'med', tag: 'Auditoría', title: 'Sin auditoría externa los últimos 24 meses', desc: 'La autoauditoría tiene puntos ciegos. Una auditoría externa anual es buena práctica y obligatoria en muchas certificaciones.' });
+  }
+
+  // Gap por incidentes
+  if (answers.incidentes_fis === '4-10' || answers.incidentes_fis === '10+') {
+    g.push({ level: 'high', tag: 'Incidentes', title: 'Frecuencia alta de incidentes físicos', desc: 'Más de 4 incidentes anuales indica que las medidas actuales no son disuasorias. Conviene revisar perímetro, vigilancia y video-verificación.' });
+  }
+  if (answers.incidentes_ciber === '4-10' || answers.incidentes_ciber === '10+') {
+    g.push({ level: 'high', tag: 'Incidentes', title: 'Frecuencia alta de incidentes ciber', desc: 'Es señal de que faltan controles preventivos (formación, MFA, EDR) o capacidad de detección. Revisar arquitectura ciber y SOC es prioritario.' });
+  }
+
+  // Devolver máx 6
+  return g.slice(0, 6);
+}
+
+/* ============================================================
+   BENCHMARK · texto comparativo según sector + tamaño
+   ============================================================ */
+function generateBenchmark(score) {
+  const sectorMap = {
+    energia:    'Energía / Utilities',
+    financiero: 'Financiero / Bancario',
+    salud:      'Salud / Sanitario',
+    industrial: 'Industrial / Manufactura',
+    logistico:  'Logístico / Transporte',
+    retail:     'Retail / Comercio',
+    tech:       'Tecnológico / SaaS',
+    publico:    'Sector público',
+    otros:      'tu vertical'
+  };
+  const sec = sectorMap[answers.sector] || 'tu sector';
+  const empMap = {
+    '<100':     'pyme (<100 empleados)',
+    '100-500':  'mid-market (100-500)',
+    '500-2000': 'gran cuenta (500-2.000)',
+    '2000+':    'corporación (2.000+)'
+  };
+  const emp = empMap[answers.empleados] || 'tu segmento';
+  const t = score.tier;
+
+  const sectorBenchmarks = {
+    energia:    { p50: 3.6, p75: 4.1, top: 'Iberdrola, Endesa, Enagás' },
+    financiero: { p50: 3.8, p75: 4.3, top: 'Santander, BBVA, CaixaBank' },
+    salud:      { p50: 2.8, p75: 3.5, top: 'Quirón, HM, Sanitas' },
+    industrial: { p50: 2.6, p75: 3.3, top: 'Acerinox, ArcelorMittal' },
+    logistico:  { p50: 2.9, p75: 3.6, top: 'Puerto BCN/Valencia, Maersk ES' },
+    retail:     { p50: 2.4, p75: 3.0, top: 'El Corte Inglés, Inditex' },
+    tech:       { p50: 3.4, p75: 4.0, top: 'Telefónica Tech, Indra' },
+    publico:    { p50: 3.2, p75: 3.8, top: 'AEPD, CCN-CERT' },
+    otros:      { p50: 2.8, p75: 3.4, top: 'líderes de tu vertical' }
+  };
+  const bm = sectorBenchmarks[answers.sector] || sectorBenchmarks.otros;
+
+  let posStr;
+  if (score.global < bm.p50 - 0.3) {
+    posStr = `<strong>Estás por debajo de la mediana (P50 = ${bm.p50}) del sector ${sec}</strong>. Hay margen de mejora claro vs la media de tu industria.`;
+  } else if (score.global < bm.p50 + 0.3) {
+    posStr = `<strong>Estás en línea con la mediana (P50 = ${bm.p50}) del sector ${sec}</strong>. La media de tu industria.`;
+  } else if (score.global < bm.p75) {
+    posStr = `<strong>Estás por encima de la mediana</strong> del sector ${sec} (P50 = ${bm.p50}) pero por debajo del P75 (${bm.p75}). Buen nivel.`;
+  } else {
+    posStr = `<strong>Estás en el cuartil superior (P75 = ${bm.p75}) del sector ${sec}</strong>. Top performer de tu industria.`;
+  }
+
+  return `
+    <p>Aplicamos benchmarks de organizaciones tipo <strong>${emp}</strong> en sector <strong>${sec}</strong>.</p>
+    <p>${posStr}</p>
+    <p>Como referencia, organizaciones top-performer en tu sector (${bm.top}) operan en niveles ${bm.p75} o superiores, con foco en <strong>convergencia OT/IT, gobernanza formal y SOC dedicado 24x7</strong>.</p>
+  `;
+}
+
+/* ============================================================
+   ROADMAP · 3 horizontes según tier + objetivo
+   ============================================================ */
+function generateRoadmap() {
+  const score = calculateScore();
+  const tier = score.tier;
+  const obj = answers.objetivo || 'reducir';
+
+  const horizons = [
+    { label: '0-6 MESES', h: 'Quick wins', items: [] },
+    { label: '6-12 MESES', h: 'Estructuración', items: [] },
+    { label: '12-24 MESES', h: 'Optimización', items: [] }
+  ];
+
+  // Quick wins (siempre)
+  if (answers.cra === 'sin' || answers.cra === 'externa_sc') {
+    horizons[0].items.push('Conexión a CRA certificada UNE-EN 50518 grado 3 o superior con SLA acuda <12 min');
+  }
+  if (answers.alarma === 'sin' || answers.alarma === 'parcial') {
+    horizons[0].items.push('Auditoría perimetral de instalaciones + plan de cobertura alarma certificada');
+  }
+  if (answers.director === 'no' && answers.empleados !== '<100') {
+    horizons[0].items.push('Designar Director de Seguridad o consultor externo dedicado');
+  }
+  if (answers.cctv === 'analogico') {
+    horizons[0].items.push('Migración CCTV analógico → IP con analítica IA y video-verificación CRA');
+  }
+  if (horizons[0].items.length < 3) {
+    horizons[0].items.push('Revisión de pólizas de seguro y franquicias actuales contra el dossier KUO');
+    horizons[0].items.push('Plan de formación en concienciación a empleados (anti-phishing + acceso físico)');
+  }
+
+  // 6-12m
+  if (answers.ens !== 'alto' && answers.ens !== 'medio' && (answers.pic === 'si' || answers.pic === 'parcial')) {
+    horizons[1].items.push('Inicio proyecto certificación ENS Alto (12-18 meses típicos)');
+  }
+  if (answers.nis2 === 'esencial' || answers.nis2 === 'importante') {
+    horizons[1].items.push('Plan de cumplimiento NIS2: gobernanza ciber + capacidad reporte 24-72h');
+  }
+  if (answers.soc === 'sin' || answers.soc === 'parcial') {
+    horizons[1].items.push('Contratación MSSP con SOC compartido + EDR corporativo');
+  }
+  if (answers.comite === 'no') {
+    horizons[1].items.push('Constitución formal del Comité de Seguridad con cadencia trimestral');
+  }
+  if (answers.auditoria_externa === 'no') {
+    horizons[1].items.push('Auditoría externa integral (física + lógica) por tercero independiente');
+  }
+  if (horizons[1].items.length < 3) {
+    horizons[1].items.push('Definición y publicación de políticas de seguridad corporativa');
+    horizons[1].items.push('Implantación KPIs operativos: MTTD, MTTR, % falsas alarmas, SLA acuda');
+  }
+
+  // 12-24m
+  if (answers.otit !== 'total' && (answers.sector === 'energia' || answers.sector === 'industrial' || answers.sector === 'logistico')) {
+    horizons[2].items.push('Convergencia OT/IT con gobierno común y SOC con visibilidad OT');
+  }
+  if (tier <= 3) {
+    horizons[2].items.push('Migración a modelo predictivo: threat intelligence + caza proactiva (threat hunting)');
+  }
+  horizons[2].items.push('Adopción de robótica autónoma (Realbotix) y drones de vigilancia (KUO SkyWatch) para perímetros extensos');
+  horizons[2].items.push('Programa de simulacros y ejercicios de continuidad de negocio anuales');
+  if (horizons[2].items.length < 3) {
+    horizons[2].items.push('Optimización continua con KPIs trimestrales y revisión de cumplimiento');
+  }
+
+  // Trimming
+  horizons.forEach(h => h.items = h.items.slice(0, 4));
+
+  return horizons;
+}
+
+/* ============================================================
+   MÓDULOS KUO 360 aplicables
+   ============================================================ */
+function generateModules() {
+  const isCritical = answers.pic === 'si' || answers.pic === 'parcial' || answers.ens === 'alto' || answers.nis2 === 'esencial';
+  const modules = [
+    { name: 'KUO Shield', desc: 'Vigilancia presencial + alarmas + acuda', active: true },
+    { name: 'KUO Sentinel', desc: 'CRA propia certificada UNE-EN 50518', active: answers.cra !== 'propia' },
+    { name: 'KUO TruePort', desc: 'Control de accesos vehicular con LPR', active: answers.accesos !== 'multifactor' },
+    { name: 'KUO SkyWatch', desc: 'Drones autónomos para perímetros', active: answers.instalaciones === '6-20' || answers.instalaciones === '20+' },
+    { name: 'CCTV IA', desc: 'Cámaras IP con analítica de comportamiento', active: answers.cctv !== 'ip_ia' },
+    { name: 'Realbotix', desc: 'Robótica de vigilancia (distribución exclusiva ES)', active: answers.empleados === '2000+' },
+    { name: 'KUO 360 Critical', desc: 'Stack reforzado para infraestructura crítica + ENS Alto', active: isCritical },
+    { name: 'Universidad Salamanca', desc: 'Formación operadores CRA y vigilantes', active: true }
+  ];
+  return modules;
+}
+
+/* ============================================================
+   RENDER REPORT
+   ============================================================ */
+function renderReport() {
+  const score = calculateScore();
+  const gaps = generateGaps();
+  const benchmark = generateBenchmark(score);
+  const horizons = generateRoadmap();
+  const modules = generateModules();
+  const fecha = new Date().toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
+
+  const sectorLabels = {
+    energia:'Energía / Utilities', financiero:'Financiero / Bancario', salud:'Salud / Sanitario',
+    industrial:'Industrial / Manufactura', logistico:'Logístico / Transporte', retail:'Retail / Comercio',
+    tech:'Tecnológico / SaaS', publico:'Sector público', otros:'Otros'
+  };
+
+  document.getElementById('report-content').innerHTML = `
+    <div class="report-hero">
+      <div class="report-hero-eyebrow">Informe ejecutivo confidencial · NDA</div>
+      <h2>Auditoría de Madurez en Seguridad</h2>
+      <div class="report-meta">${answers._company || '—'} · ${sectorLabels[answers.sector] || '—'} · ${fecha} · Para ${answers._name || '—'} (${answers._role || '—'})</div>
+      <div class="tier-display">
+        <div class="tier-row">
+          <div class="tier-num-block">
+            <div class="tier-num">${score.tier}</div>
+            <div class="tier-of">/ 5 CMMI</div>
+          </div>
+          <div class="tier-info">
+            <h3>${score.tierLabel}</h3>
+            <p>${score.tierMsg}</p>
+          </div>
+          <div class="tier-cmmi">Madurez global ${score.global.toFixed(1)}</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="report-section">
+      <h3><span class="num">01</span>Score multidimensional</h3>
+      <p style="margin-bottom: 24px;">Cada dimensión se valora del 1 (Inicial) al 5 (Optimizado) según el modelo CMMI adaptado a seguridad corporativa.</p>
+      <div class="maturity-bars">
+        ${DIMENSIONS.map(d => {
+          const s = score.scores[d.key] || 0;
+          const pct = (s / 5) * 100;
+          const tierClass = `tier-${Math.max(1, Math.round(s))}`;
+          return `
+            <div class="maturity-bar-row">
+              <div class="maturity-bar-label">${d.label}</div>
+              <div>
+                <div class="maturity-bar-track">
+                  <div class="maturity-bar-fill ${tierClass}" style="width: ${pct}%"></div>
+                </div>
+                <div class="maturity-marks">
+                  <div class="maturity-mark">Inicial</div>
+                  <div class="maturity-mark">Reactivo</div>
+                  <div class="maturity-mark">Estructurado</div>
+                  <div class="maturity-mark">Predictivo</div>
+                  <div class="maturity-mark">Optimizado</div>
+                </div>
+              </div>
+              <div class="maturity-bar-score">${s.toFixed(1)}<small> / 5</small></div>
+            </div>
+          `;
+        }).join('')}
+      </div>
+    </div>
+
+    <div class="report-section">
+      <h3><span class="num">02</span>Brechas críticas detectadas (${gaps.length})</h3>
+      <ul class="gap-list">
+        ${gaps.map(g => `
+          <li>
+            <div class="gap-icon ${g.level}">${g.level === 'high' ? '!' : g.level === 'med' ? '◆' : '·'}</div>
+            <div>
+              <div class="gap-title">${g.title}</div>
+              <div class="gap-desc">${g.desc}</div>
+              <span class="gap-tag">${g.tag}</span>
+            </div>
+          </li>
+        `).join('')}
+      </ul>
+    </div>
+
+    <div class="report-section">
+      <h3><span class="num">03</span>Benchmark sectorial</h3>
+      <div class="benchmark">${benchmark}</div>
+    </div>
+
+    <div class="report-section">
+      <h3><span class="num">04</span>Roadmap propuesto 24 meses</h3>
+      <p style="margin-bottom: 8px;">Tres horizontes priorizados según tu nivel de madurez actual y tu objetivo declarado.</p>
+      <div class="roadmap">
+        ${horizons.map(h => `
+          <div class="horizon">
+            <div class="horizon-label">${h.label}</div>
+            <div class="horizon-h">${h.h}</div>
+            <ul>${h.items.map(i => `<li>${i}</li>`).join('')}</ul>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+
+    <div class="kuo-fit">
+      <h3><span class="num">05</span>Encaje Grupo Kuo 360</h3>
+      <p>Estos son los módulos del stack KUO que aplicarían a tu caso. En negro los recomendados según tu perfil; en gris los que ya tienes cubiertos o no aplican.</p>
+      <div class="modules-grid">
+        ${modules.map(m => `
+          <div class="module ${m.active ? '' : 'dim'}">
+            <div class="module-name">${m.name}</div>
+            <div class="module-desc">${m.desc}</div>
+          </div>
+        `).join('')}
+      </div>
+      <p style="margin-top: 18px; font-size: .85rem;">Detalles técnicos completos de cada módulo en kuospain.com/360 · Todos compatibles con stack OT/IT existente.</p>
+    </div>
+
+    <div class="cta-card">
+      <h3>¿Quieres revisar este informe con un consultor senior?</h3>
+      <p>60 minutos por videollamada. Sin coste. NDA mutuo si lo necesitas. <strong>Solo si tú lo pides</strong>.</p>
+      <div class="cta-buttons">
+        <a href="#" class="btn btn-accent btn-arrow">Reservar 60 min con consultor senior</a>
+        <a href="#" class="btn btn-ghost">Descargar PDF del informe</a>
+      </div>
+    </div>
+
+    <div class="disclaimer">
+      <strong>Sobre este informe.</strong> El KUO Security Maturity Model combina las 20 respuestas con marcos sectoriales (ENS, NIS2, ISO 27001, UNE-EN 50131, UNE-EN 50518) y benchmarks de organizaciones comparables. Es orientativo y no sustituye una auditoría técnica formal. Las respuestas se conservan bajo NDA estándar Grupo Kuo y se borran a petición escrita a privacidad@kuospain.com.
+      <br /><br />
+      <strong>Prototipo V01 B2B.</strong> Esta versión es interna · sin envío real ni integración con backend. Los benchmarks sectoriales son indicativos. Para validación con equipo Grupo Kuo.
+    </div>
+  `;
+}
+
+/* ============================================================
+   DEMO PRESETS
+   ============================================================ */
+const DEMO_PRESETS = {
+  inicial: {
+    _name: 'Carlos Ruiz', _role: 'Director Operaciones', _email: 'cruiz@industriaslopez.com', _company: 'Industrias López S.L.',
+    sector: 'industrial', empleados: '100-500', instalaciones: '2-5',
+    pic: 'no', ens: 'noaplica', nis2: 'no',
+    vigilancia: 'subcontratada', alarma: 'parcial', accesos: 'manual', cctv: 'analogico', cra: 'externa_sc',
+    soc: 'sin', otit: 'sin', madurez_ciber: '1_inicial',
+    director: 'no', comite: 'no', auditoria_externa: 'no',
+    incidentes_fis: '4-10', incidentes_ciber: '1-3', objetivo: 'reducir'
+  },
+  reactivo: {
+    _name: 'Laura Sánchez', _role: 'Responsable Seguridad', _email: 'l.sanchez@bancainvest.com', _company: 'BancaInvest',
+    sector: 'financiero', empleados: '500-2000', instalaciones: '6-20',
+    pic: 'no', ens: 'medio', nis2: 'importante',
+    vigilancia: 'mixta', alarma: 'completo', accesos: 'tarjeta', cctv: 'ip_basico', cra: 'externa_c',
+    soc: 'mssp', otit: 'noaplica', madurez_ciber: '2_reactivo',
+    director: 'compartido', comite: 'adhoc', auditoria_externa: 'parcial',
+    incidentes_fis: '1-3', incidentes_ciber: '4-10', objetivo: 'compliance'
+  },
+  estructurado: {
+    _name: 'Andrés Molina', _role: 'CSO · Chief Security Officer', _email: 'amolina@retailgrande.es', _company: 'RetailGrande Iberia',
+    sector: 'retail', empleados: '2000+', instalaciones: '20+',
+    pic: 'no', ens: 'medio', nis2: 'cadena',
+    vigilancia: 'mixta', alarma: 'completo_cert', accesos: 'biometrico', cctv: 'ip_ia', cra: 'externa_c',
+    soc: 'soc_mixto', otit: 'parcial', madurez_ciber: '3_estructurado',
+    director: 'dedicado', comite: 'formal', auditoria_externa: 'completa',
+    incidentes_fis: '1-3', incidentes_ciber: '1-3', objetivo: 'modernizacion'
+  },
+  critico: {
+    _name: 'Beatriz Hernández', _role: 'Directora de Seguridad', _email: 'b.hernandez@iberenergy.com', _company: 'IberEnergy',
+    sector: 'energia', empleados: '2000+', instalaciones: '20+',
+    pic: 'si', ens: 'alto', nis2: 'esencial',
+    vigilancia: 'interna', alarma: 'completo_cert', accesos: 'multifactor', cctv: 'ip_ia', cra: 'propia',
+    soc: 'soc_24x7', otit: 'total', madurez_ciber: '4_predictivo',
+    director: 'dedicado', comite: 'formal', auditoria_externa: 'completa',
+    incidentes_fis: '0', incidentes_ciber: '0', objetivo: 'expansion'
+  }
+};
+
+function loadDemoPreset(p) {
+  if (!DEMO_PRESETS[p]) return false;
+  Object.assign(answers, DEMO_PRESETS[p]);
+  return true;
+}
+
+/* INIT */
+document.addEventListener('DOMContentLoaded', () => {
+  renderPromesas();
+  const params = new URLSearchParams(window.location.search);
+  const demo = params.get('demo');
+  if (demo && loadDemoPreset(demo)) {
+    goToReport();
+  }
+});
+</script>
+</body>
+</html>

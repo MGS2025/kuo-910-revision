@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>GRUPO KUO · Revisión documentación 910 Seguridad</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rojo: #FF0000;
+    --negro: #000000;
+    --blanco: #FFFFFF;
+    --gris-oscuro: #1A1A1A;
+    --gris-medio: #444444;
+    --gris-suave: #777777;
+    --gris-claro: #F5F5F5;
+    --gris-borde: #E0E0E0;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    font-family: 'Open Sans', sans-serif;
+    background: var(--negro);
+    color: var(--blanco);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* ========== GATE ========== */
+  .gate {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+  .gate__box {
+    background: var(--negro);
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 56px 48px;
+    max-width: 480px;
+    width: 100%;
+    text-align: center;
+  }
+  .gate__logo {
+    height: 64px;
+    margin-bottom: 24px;
+  }
+  .gate__linea {
+    width: 60px;
+    height: 3px;
+    background: var(--rojo);
+    margin: 0 auto 22px;
+  }
+  .gate__titulo {
+    font-family: 'Oswald', sans-serif;
+    font-weight: 700;
+    font-size: 26px;
+    line-height: 1.15;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+  }
+  .gate__subtitulo {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.55);
+    text-transform: uppercase;
+    letter-spacing: 1.8px;
+    margin-bottom: 32px;
+  }
+  .gate__input-row { margin-bottom: 16px; }
+  .gate input[type="password"] {
+    width: 100%;
+    padding: 14px 16px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: var(--blanco);
+    font-family: 'Open Sans', sans-serif;
+    font-size: 14px;
+    letter-spacing: 1px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .gate input[type="password"]:focus {
+    border-color: var(--rojo);
+  }
+  .gate button {
+    width: 100%;
+    padding: 14px 16px;
+    background: var(--rojo);
+    color: var(--blanco);
+    border: none;
+    font-family: 'Oswald', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .gate button:hover { background: #cc0000; }
+  .gate__error {
+    color: var(--rojo);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-top: 12px;
+    min-height: 16px;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .gate__error.show { opacity: 1; }
+  .gate__footer {
+    margin-top: 36px;
+    padding-top: 22px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 9px;
+    color: rgba(255,255,255,0.4);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    line-height: 1.8;
+  }
+
+  /* ========== MENU (post-auth) ========== */
+  .menu { display: none; }
+  .menu.show { display: block; }
+
+  .menu__header {
+    padding: 28px 40px;
+    background: var(--negro);
+    border-bottom: 2px solid var(--rojo);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .menu__brand {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .menu__brand img { height: 40px; }
+  .menu__brand-text h1 {
+    font-family: 'Oswald', sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    line-height: 1.2;
+  }
+  .menu__brand-text p {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.5);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-top: 2px;
+  }
+  .menu__logout {
+    background: transparent;
+    color: rgba(255,255,255,0.5);
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 8px 14px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 500;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .menu__logout:hover {
+    color: var(--blanco);
+    border-color: var(--rojo);
+  }
+
+  .menu__intro {
+    background: var(--gris-oscuro);
+    padding: 32px 40px;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+  .menu__intro h2 {
+    font-family: 'Oswald', sans-serif;
+    font-weight: 600;
+    font-size: 22px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 10px;
+    color: var(--blanco);
+  }
+  .menu__intro p {
+    font-family: 'Open Sans', sans-serif;
+    font-size: 13px;
+    color: rgba(255,255,255,0.65);
+    max-width: 760px;
+    line-height: 1.7;
+  }
+  .menu__intro .accent { color: var(--rojo); font-weight: 600; }
+
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 24px;
+    padding: 40px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+  .card {
+    background: var(--gris-oscuro);
+    border: 1px solid rgba(255,255,255,0.08);
+    padding: 28px;
+    transition: all 0.25s;
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    color: var(--blanco);
+    position: relative;
+  }
+  .card:hover {
+    border-color: var(--rojo);
+    transform: translateY(-3px);
+  }
+  .card__num {
+    font-family: 'Oswald', sans-serif;
+    font-weight: 700;
+    font-size: 32px;
+    color: var(--rojo);
+    line-height: 1;
+    margin-bottom: 16px;
+  }
+  .card__tag {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    font-size: 9px;
+    color: rgba(255,255,255,0.5);
+    text-transform: uppercase;
+    letter-spacing: 1.8px;
+    margin-bottom: 8px;
+  }
+  .card h3 {
+    font-family: 'Oswald', sans-serif;
+    font-weight: 600;
+    font-size: 18px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+    line-height: 1.2;
+  }
+  .card p {
+    font-family: 'Open Sans', sans-serif;
+    font-size: 12.5px;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.65;
+    flex: 1;
+    margin-bottom: 18px;
+  }
+  .card__demos {
+    background: rgba(255,255,255,0.04);
+    padding: 10px 12px;
+    margin-bottom: 16px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.7;
+  }
+  .card__demos a {
+    color: var(--rojo);
+    text-decoration: none;
+    margin-right: 8px;
+    font-weight: 600;
+  }
+  .card__demos a:hover { text-decoration: underline; }
+  .card__cta {
+    font-family: 'Oswald', sans-serif;
+    font-weight: 600;
+    font-size: 12px;
+    color: var(--rojo);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding-top: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .card__cta::after {
+    content: "→";
+    font-size: 16px;
+    transition: transform 0.2s;
+  }
+  .card:hover .card__cta::after {
+    transform: translateX(4px);
+  }
+
+  .menu__footer {
+    padding: 24px 40px;
+    background: var(--negro);
+    border-top: 1px solid rgba(255,255,255,0.05);
+    text-align: center;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 9px;
+    color: rgba(255,255,255,0.35);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    line-height: 1.8;
+  }
+
+  @media (max-width: 600px) {
+    .menu__header { padding: 20px 24px; }
+    .menu__intro { padding: 24px; }
+    .cards { padding: 24px; grid-template-columns: 1fr; }
+    .gate__box { padding: 40px 28px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ========== GATE ========== -->
+<div class="gate" id="gate">
+  <div class="gate__box">
+    <img class="gate__logo" src="assets/isotipo-kuo.png" alt="GRUPO KUO">
+    <div class="gate__linea"></div>
+    <div class="gate__titulo">Revisión 910<br>KUO Seguridad</div>
+    <div class="gate__subtitulo">Documento interno · acceso restringido</div>
+
+    <form id="gate-form">
+      <div class="gate__input-row">
+        <input type="password" id="gate-pwd" placeholder="Contraseña de acceso" autocomplete="off" autofocus>
+      </div>
+      <button type="submit">Acceder</button>
+      <div class="gate__error" id="gate-error">Contraseña incorrecta</div>
+    </form>
+
+    <div class="gate__footer">
+      Subproyecto 910 KUO Seguridad<br>
+      Preparado por Joan Marquez Sotoca<br>
+      Revisión con Juan Antonio López
+    </div>
+  </div>
+</div>
+
+<!-- ========== MENU (post-auth) ========== -->
+<div class="menu" id="menu">
+  <header class="menu__header">
+    <div class="menu__brand">
+      <img src="assets/isotipo-kuo.png" alt="KUO">
+      <div class="menu__brand-text">
+        <h1>Revisión 910 KUO Seguridad</h1>
+        <p>Documentación preparada para revisión</p>
+      </div>
+    </div>
+    <button class="menu__logout" id="logout-btn">Cerrar sesión</button>
+  </header>
+
+  <section class="menu__intro">
+    <h2>Documentación disponible</h2>
+    <p>5 piezas seleccionadas para revisar conjuntamente: el informe de <span class="accent">reputación pública</span> consolidado, las dos versiones de la <span class="accent">auditoría IA</span> (B2C KUO Shield y B2B KUO 360), el <span class="accent">comparador competitivo</span> y el <span class="accent">one-pager ejecutivo</span>. Toda la documentación es trabajo interno del subproyecto 910 KUO Seguridad. No distribuir externamente.</p>
+  </section>
+
+  <main class="cards">
+
+    <a href="reputacion/" class="card">
+      <div class="card__num">01</div>
+      <div class="card__tag">Discovery · Reputación</div>
+      <h3>Reputación pública<br>GRUPO KUO</h3>
+      <p>Informe consolidado del sentiment online · análisis institucional (+) vs laboral (−) · catalogación USO "empresa pirata" · 8 denuncias 2025-2026 · 3 STSJ · claims web con brecha verificable.</p>
+      <div class="card__cta">Abrir informe</div>
+    </a>
+
+    <a href="auditoria-b2c/" class="card">
+      <div class="card__num">02</div>
+      <div class="card__tag">Lead magnet · B2C</div>
+      <h3>Auditoría IA<br>KUO Shield</h3>
+      <p>Prototipo V01 navegable de la auditoría de seguridad residencial. 4 escenarios de demo con resultados personalizados según perfil de riesgo + emails de bienvenida y entrega del informe.</p>
+      <div class="card__demos">
+        <strong style="color:rgba(255,255,255,0.8);display:block;margin-bottom:4px;">Demos disponibles</strong>
+        <a href="auditoria-b2c/?demo=low">low</a>
+        <a href="auditoria-b2c/?demo=medium">medium</a>
+        <a href="auditoria-b2c/?demo=high">high</a>
+        <a href="auditoria-b2c/?demo=critical">critical</a>
+      </div>
+      <div class="card__cta">Abrir prototipo</div>
+    </a>
+
+    <a href="auditoria-b2b/" class="card">
+      <div class="card__num">03</div>
+      <div class="card__tag">Lead magnet · B2B</div>
+      <h3>Auditoría IA<br>KUO 360 (B2B)</h3>
+      <p>Prototipo V01 navegable de la auditoría B2B sobre el <em>KUO Security Maturity Model</em> (CMMI 1-5 · 6 dimensiones). 4 escenarios de demo + emails con informe ejecutivo.</p>
+      <div class="card__demos">
+        <strong style="color:rgba(255,255,255,0.8);display:block;margin-bottom:4px;">Demos disponibles</strong>
+        <a href="auditoria-b2b/?demo=inicial">inicial</a>
+        <a href="auditoria-b2b/?demo=reactivo">reactivo</a>
+        <a href="auditoria-b2b/?demo=estructurado">estructurado</a>
+        <a href="auditoria-b2b/?demo=critico">crítico</a>
+      </div>
+      <div class="card__cta">Abrir prototipo</div>
+    </a>
+
+    <a href="comparador/" class="card">
+      <div class="card__num">04</div>
+      <div class="card__tag">Comparador competitivo</div>
+      <h3>KUO vs<br>Verisure · Prosegur · Sector Alarm · ADT</h3>
+      <p>Comparador público KUO vs los 4 grandes competidores del retail residencial. 13 dimensiones evaluadas · 22 fuentes públicas linkadas · garantía errata 48h.</p>
+      <div class="card__cta">Abrir comparador</div>
+    </a>
+
+    <a href="one-pager/" class="card">
+      <div class="card__num">05</div>
+      <div class="card__tag">Brief ejecutivo</div>
+      <h3>One-pager<br>ejecutivo</h3>
+      <p>Brief ejecutivo de 2 páginas A4 listo para enviar a dirección antes de cualquier reunión de revisión. Síntesis del producto + diferenciación + mercado + decisiones pendientes.</p>
+      <div class="card__cta">Abrir one-pager</div>
+    </a>
+
+  </main>
+
+  <footer class="menu__footer">
+    GRUPO KUO · Subproyecto 910 KUO Seguridad · Documento interno · No distribución externa<br>
+    Preparado para revisión con Juan Antonio López · Mayo 2026
+  </footer>
+</div>
+
+<script>
+  // SHA-256 hash de la password autorizada
+  const PWD_HASH = 'aafc52654731d823935cb26a7a392bf3568d998ad49d74820b98bedcdc4b6a2d';
+  const SESSION_KEY = 'kuo-910-revision-auth';
+  const gate = document.getElementById('gate');
+  const menu = document.getElementById('menu');
+  const form = document.getElementById('gate-form');
+  const input = document.getElementById('gate-pwd');
+  const errorEl = document.getElementById('gate-error');
+
+  async function sha256(text) {
+    const buf = new TextEncoder().encode(text);
+    const hash = await crypto.subtle.digest('SHA-256', buf);
+    return Array.from(new Uint8Array(hash))
+      .map(b => b.toString(16).padStart(2, '0')).join('');
+  }
+
+  function showMenu() {
+    gate.style.display = 'none';
+    menu.classList.add('show');
+  }
+
+  function showGate() {
+    menu.classList.remove('show');
+    gate.style.display = 'flex';
+    input.value = '';
+    input.focus();
+  }
+
+  // Auto-login si la sesión está marcada como autenticada
+  if (sessionStorage.getItem(SESSION_KEY) === 'ok') {
+    showMenu();
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    errorEl.classList.remove('show');
+    const hash = await sha256(input.value);
+    if (hash === PWD_HASH) {
+      sessionStorage.setItem(SESSION_KEY, 'ok');
+      showMenu();
+    } else {
+      errorEl.classList.add('show');
+      input.value = '';
+      input.focus();
+    }
+  });
+
+  document.getElementById('logout-btn').addEventListener('click', () => {
+    sessionStorage.removeItem(SESSION_KEY);
+    showGate();
+  });
+</script>
+
+</body>
+</html>

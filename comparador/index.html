@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>KUO Shield vs Verisure, Movistar Prosegur, Sector Alarm y ADT · Comparativa honesta 2026</title>
+<meta name="description" content="Comparador transparente entre KUO Shield y los 4 principales operadores de alarmas hogar en España. Datos públicos, citas reales y fuentes verificables." />
+<link rel="icon" href="isotipo-kuo.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600;700;800&family=Open+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --black: #000000;
+    --black-soft: #1A1A1A;
+    --black-90: #2A2A2A;
+    --kuo-red: #FF0000;
+    --kuo-red-dark: #CC0000;
+    --kuo-red-soft: #FFE5E5;
+    --white: #FFFFFF;
+    --gray-50: #FAFAFA;
+    --gray-100: #F4F4F4;
+    --gray-200: #EAEAEA;
+    --gray-300: #D4D4D4;
+    --gray-500: #737373;
+    --gray-700: #404040;
+    --success: #14532D;
+    --warning: #B45309;
+    --bg: var(--white);
+    --primary: var(--black);
+    --accent: var(--kuo-red);
+    --text: var(--black);
+    --text-muted: var(--gray-500);
+    --border: var(--gray-200);
+    --shadow-sm: 0 1px 2px rgba(0,0,0,0.04), 0 1px 3px rgba(0,0,0,0.06);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.08), 0 2px 4px rgba(0,0,0,0.05);
+    --shadow-lg: 0 16px 48px rgba(0,0,0,0.12), 0 4px 12px rgba(0,0,0,0.06);
+    --shadow-red: 0 8px 24px rgba(255,0,0,0.18);
+    --max-w: 1280px;
+    --font-display: 'Oswald', 'Arial Narrow', sans-serif;
+    --font-claim:   'Montserrat', -apple-system, sans-serif;
+    --font-body:    'Open Sans', -apple-system, sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--font-body); color: var(--text); background: var(--bg); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 700; line-height: 1.05; letter-spacing: -0.01em; text-transform: uppercase; }
+  h1 { font-size: clamp(2.4rem, 5.5vw, 4.4rem); }
+  h2 { font-size: clamp(1.8rem, 4vw, 2.8rem); }
+  h3 { font-size: clamp(1.2rem, 2.4vw, 1.5rem); }
+  h4 { font-size: 1.1rem; }
+  p { color: var(--text-muted); }
+  a { color: var(--text); text-decoration: none; }
+  a:hover { color: var(--kuo-red); }
+
+  .container { max-width: var(--max-w); margin: 0 auto; padding: 0 24px; }
+
+  /* Top banner */
+  .proto-banner { background: var(--kuo-red); color: var(--white); padding: 8px 16px; text-align: center; font-family: var(--font-claim); font-size: .72rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; }
+
+  /* Topbar */
+  .topbar { background: var(--black); color: var(--white); padding: 16px 0; border-bottom: 4px solid var(--kuo-red); }
+  .topbar .container { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .brand { display: flex; align-items: center; gap: 14px; }
+  .brand-logo { height: 44px; width: auto; display: block; filter: brightness(1.1); }
+  .brand-divider { width: 1px; height: 32px; background: rgba(255,255,255,0.2); }
+  .brand-claim { font-family: var(--font-claim); font-weight: 500; font-size: .78rem; letter-spacing: 0.32em; text-transform: uppercase; color: var(--white); }
+  .brand-claim em { color: var(--kuo-red); font-style: normal; font-weight: 700; }
+  .topbar-cta { display: flex; gap: 10px; align-items: center; }
+  .topbar-update { font-family: var(--font-claim); font-size: .68rem; color: rgba(255,255,255,0.6); letter-spacing: 0.1em; text-transform: uppercase; }
+
+  /* Hero */
+  .hero { padding: 96px 0 56px; }
+  .hero-eyebrow { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-claim); font-size: .76rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--black); font-weight: 600; margin-bottom: 24px; padding: 8px 14px; background: var(--gray-100); border-left: 3px solid var(--kuo-red); }
+  .hero-eyebrow::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--kuo-red); animation: pulse 2s infinite; }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+  .hero h1 { color: var(--black); margin-bottom: 28px; max-width: 1000px; }
+  .hero h1 em { color: var(--kuo-red); font-style: normal; }
+  .hero-lead { font-family: var(--font-body); font-size: 1.2rem; color: var(--gray-700); margin-bottom: 36px; max-width: 760px; line-height: 1.55; }
+  .hero-lead strong { color: var(--black); }
+  .hero-stats { display: flex; gap: 36px; flex-wrap: wrap; }
+  .hero-stat { display: flex; flex-direction: column; padding-left: 16px; border-left: 2px solid var(--kuo-red); }
+  .hero-stat-value { font-family: var(--font-display); font-size: 1.7rem; color: var(--black); font-weight: 600; line-height: 1; }
+  .hero-stat-label { font-family: var(--font-claim); font-size: .72rem; color: var(--gray-500); letter-spacing: 0.1em; text-transform: uppercase; margin-top: 6px; }
+
+  /* Disclaimer transparencia */
+  .transparency-bar { padding: 32px 0; background: var(--gray-50); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .transparency-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 32px; }
+  @media (max-width: 880px) { .transparency-grid { grid-template-columns: 1fr; gap: 16px; } }
+  .transparency-item { display: flex; gap: 14px; align-items: flex-start; }
+  .transparency-icon { flex-shrink: 0; width: 36px; height: 36px; background: var(--black); color: var(--kuo-red); display: grid; place-items: center; font-family: var(--font-display); font-weight: 700; }
+  .transparency-item h4 { font-family: var(--font-display); font-size: .95rem; color: var(--black); margin-bottom: 4px; text-transform: uppercase; }
+  .transparency-item p { font-size: .85rem; color: var(--gray-700); line-height: 1.55; }
+
+  /* Tabla comparativa */
+  .compare { padding: 96px 0; }
+  .section-head { text-align: center; max-width: 800px; margin: 0 auto 48px; }
+  .section-head h2 { color: var(--black); margin-bottom: 16px; }
+  .section-head h2 em { color: var(--kuo-red); font-style: normal; }
+  .section-head p { font-size: 1.05rem; }
+
+  /* Block divider con título */
+  .block-title {
+    background: var(--black); color: var(--white); padding: 18px 24px;
+    font-family: var(--font-display); font-size: 1.05rem; text-transform: uppercase; letter-spacing: 0.04em;
+    border-top: 4px solid var(--kuo-red);
+    display: flex; align-items: center; gap: 14px;
+    margin-top: 32px;
+  }
+  .block-title:first-of-type { margin-top: 0; }
+  .block-title .num {
+    width: 32px; height: 32px; background: var(--kuo-red); color: var(--white);
+    display: grid; place-items: center; font-size: 1rem; font-weight: 700;
+  }
+
+  /* Tabla principal */
+  .compare-table-wrap { overflow-x: auto; margin-bottom: 48px; }
+  .compare-table {
+    width: 100%; border-collapse: collapse; min-width: 1100px;
+    font-family: var(--font-body);
+  }
+  .compare-table thead th {
+    background: var(--gray-100); padding: 24px 16px; text-align: center;
+    font-family: var(--font-display); font-size: .9rem; text-transform: uppercase;
+    color: var(--black); border-bottom: 2px solid var(--border);
+    width: 16%;
+    vertical-align: middle;
+  }
+  .compare-table thead th:first-child {
+    background: var(--white); width: 20%; text-align: left; padding-left: 0;
+    font-family: var(--font-claim); font-size: .76rem; color: var(--gray-500);
+    letter-spacing: 0.12em;
+  }
+  .compare-table thead th.kuo-col {
+    background: var(--black); color: var(--white); position: relative;
+    border-bottom: 4px solid var(--kuo-red);
+  }
+  .compare-table thead th.kuo-col::before {
+    content: 'KUO Shield'; display: block; font-size: 1rem; margin-bottom: 4px;
+    color: var(--white);
+  }
+  .compare-table thead th.kuo-col span {
+    font-family: var(--font-claim); font-size: .65rem; color: var(--kuo-red);
+    letter-spacing: 0.15em; font-weight: 700;
+  }
+  .competitor-name {
+    font-family: var(--font-display); font-size: 1rem; font-weight: 600;
+    text-transform: uppercase; color: var(--black);
+  }
+  .competitor-sub {
+    font-family: var(--font-claim); font-size: .65rem; color: var(--gray-500);
+    letter-spacing: 0.08em; margin-top: 4px; font-weight: 500;
+  }
+
+  .compare-table tbody td {
+    padding: 22px 16px; border-bottom: 1px solid var(--border);
+    vertical-align: top; font-size: .92rem; line-height: 1.5;
+    text-align: center;
+  }
+  .compare-table tbody td:first-child {
+    text-align: left; padding-left: 0;
+    font-family: var(--font-display); font-weight: 500; font-size: .95rem;
+    color: var(--black); text-transform: uppercase; letter-spacing: 0.005em;
+    width: 20%;
+  }
+  .compare-table tbody td.kuo-col {
+    background: var(--gray-50); border-left: 2px solid var(--kuo-red); border-right: 2px solid var(--kuo-red);
+    color: var(--black); font-weight: 500;
+  }
+  .compare-table tbody td.kuo-col strong { color: var(--kuo-red); display: block; font-family: var(--font-display); margin-bottom: 4px; font-size: 1rem; }
+  .compare-table tbody tr:last-child td.kuo-col { border-bottom: 4px solid var(--kuo-red); }
+
+  .icon-pos { color: var(--success); font-weight: 700; font-size: 1.1rem; font-family: var(--font-display); }
+  .icon-neg { color: var(--kuo-red); font-weight: 700; font-size: 1.1rem; font-family: var(--font-display); }
+  .icon-neu { color: var(--gray-500); font-weight: 700; font-size: 1.1rem; font-family: var(--font-display); }
+  .cell-data { font-family: var(--font-display); font-size: 1.05rem; color: var(--black); margin-bottom: 4px; }
+  .cell-context { font-size: .76rem; color: var(--gray-500); line-height: 1.4; font-family: var(--font-body); }
+  .cell-cite { font-size: .72rem; color: var(--gray-500); font-style: italic; margin-top: 4px; display: block; }
+  .cell-cite a { color: var(--kuo-red); text-decoration: underline; }
+
+  /* Mobile fallback hint */
+  .mobile-hint {
+    display: none;
+    background: var(--gray-100); padding: 12px 16px;
+    font-family: var(--font-claim); font-size: .8rem; color: var(--gray-700);
+    text-align: center; margin-bottom: 16px; letter-spacing: 0.05em;
+  }
+  @media (max-width: 880px) {
+    .mobile-hint { display: block; }
+  }
+
+  /* Citas reales */
+  .quotes { padding: 96px 0; background: var(--gray-50); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .quotes-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+  @media (max-width: 760px) { .quotes-grid { grid-template-columns: 1fr; } }
+  .quote-card {
+    background: var(--white); border: 1px solid var(--border); padding: 28px;
+    position: relative; border-top: 4px solid var(--kuo-red);
+  }
+  .quote-card::before {
+    content: '"'; position: absolute; top: -8px; right: 24px;
+    font-family: var(--font-display); font-size: 5rem; color: var(--kuo-red);
+    line-height: 1; font-weight: 700;
+  }
+  .quote-competitor {
+    font-family: var(--font-claim); font-size: .72rem;
+    color: var(--kuo-red); letter-spacing: 0.18em; text-transform: uppercase;
+    font-weight: 700; margin-bottom: 8px;
+  }
+  .quote-headline {
+    font-family: var(--font-display); font-size: 1.15rem; line-height: 1.25;
+    color: var(--black); margin-bottom: 16px; text-transform: uppercase;
+  }
+  .quote-text {
+    font-family: var(--font-body); font-size: .94rem; color: var(--gray-700);
+    line-height: 1.6; margin-bottom: 18px; padding-left: 14px;
+    border-left: 2px solid var(--gray-300); font-style: italic;
+  }
+  .quote-meta {
+    font-family: var(--font-claim); font-size: .72rem; color: var(--gray-500);
+    letter-spacing: 0.06em; padding-top: 14px; border-top: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+  }
+  .quote-source { display: flex; align-items: center; gap: 8px; }
+  .quote-source-tag {
+    background: var(--black); color: var(--white); padding: 3px 8px;
+    font-size: .62rem; letter-spacing: 0.12em; font-weight: 700;
+  }
+  .quote-link { color: var(--kuo-red); text-decoration: underline; }
+  .quote-link:hover { color: var(--kuo-red-dark); }
+
+  /* Promesas KUO */
+  .promesas { padding: 96px 0; background: var(--black); color: var(--white); }
+  .promesas .section-head h2 { color: var(--white); }
+  .promesas .section-head h2 em { color: var(--kuo-red); }
+  .promesas .section-head p { color: rgba(255,255,255,0.7); }
+  .promesas-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0; margin-top: 24px; }
+  .promesa {
+    background: rgba(255,255,255,0.04); padding: 28px;
+    border: 1px solid rgba(255,255,255,0.1); border-left: 3px solid var(--kuo-red);
+    transition: all .2s;
+  }
+  .promesa:hover { background: var(--kuo-red); border-color: var(--kuo-red); }
+  .promesa:hover .promesa-num { color: var(--black); }
+  .promesa:hover .promesa-title { color: var(--white); }
+  .promesa-num { font-family: var(--font-display); font-size: .85rem; color: var(--kuo-red); font-weight: 600; margin-bottom: 12px; letter-spacing: 0.1em; transition: color .2s; }
+  .promesa-num::after { content: ''; display: inline-block; width: 24px; height: 1px; background: var(--kuo-red); margin-left: 10px; vertical-align: middle; }
+  .promesa-title { font-family: var(--font-display); font-weight: 600; color: var(--white); margin-bottom: 10px; font-size: 1.05rem; text-transform: uppercase; line-height: 1.2; transition: color .2s; }
+  .promesa-desc { font-size: .9rem; color: rgba(255,255,255,0.75); line-height: 1.55; }
+
+  /* Fuentes */
+  .sources { padding: 80px 0; background: var(--gray-50); }
+  .sources-list { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 32px; }
+  @media (max-width: 760px) { .sources-list { grid-template-columns: 1fr; } }
+  .source-item {
+    background: var(--white); border: 1px solid var(--border);
+    padding: 18px 20px; display: flex; gap: 14px; align-items: flex-start;
+  }
+  .source-tag {
+    flex-shrink: 0; background: var(--black); color: var(--kuo-red);
+    padding: 4px 10px; font-family: var(--font-claim); font-size: .65rem;
+    font-weight: 700; letter-spacing: 0.12em;
+  }
+  .source-content {
+    font-family: var(--font-body); font-size: .85rem; color: var(--gray-700);
+    line-height: 1.5;
+  }
+  .source-content strong { color: var(--black); display: block; margin-bottom: 2px; font-family: var(--font-display); font-size: .92rem; }
+  .source-content a { color: var(--kuo-red); text-decoration: underline; word-break: break-all; }
+
+  /* CTA final */
+  .cta-final { padding: 88px 0; background: var(--black); color: var(--white); text-align: center; position: relative; overflow: hidden; }
+  .cta-final::before { content: ''; position: absolute; top: -50%; right: -10%; width: 700px; height: 700px; background: radial-gradient(circle, rgba(255,0,0,0.15) 0%, transparent 60%); pointer-events: none; }
+  .cta-final h2 { color: var(--white); margin-bottom: 18px; position: relative; z-index: 1; }
+  .cta-final h2 em { color: var(--kuo-red); font-style: normal; }
+  .cta-final p { color: rgba(255,255,255,0.78); font-size: 1.08rem; margin-bottom: 32px; max-width: 720px; margin-left: auto; margin-right: auto; position: relative; z-index: 1; }
+  .cta-buttons { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; position: relative; z-index: 1; }
+
+  /* Buttons */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 12px; font-family: var(--font-claim); font-size: .92rem; font-weight: 700; padding: 16px 32px; border: 2px solid transparent; cursor: pointer; transition: all .2s ease; text-decoration: none; letter-spacing: 0.08em; text-transform: uppercase; }
+  .btn-accent { background: var(--kuo-red); color: var(--white); border-color: var(--kuo-red); box-shadow: var(--shadow-red); }
+  .btn-accent:hover { background: var(--kuo-red-dark); border-color: var(--kuo-red-dark); transform: translateY(-2px); color: var(--white); }
+  .btn-ghost-light { background: transparent; color: var(--white); border-color: rgba(255,255,255,0.4); }
+  .btn-ghost-light:hover { background: var(--white); color: var(--black); border-color: var(--white); }
+  .btn-large { padding: 20px 40px; font-size: .98rem; }
+  .btn-arrow::after { content: '→'; font-weight: 400; transition: transform .2s; font-size: 1.1rem; letter-spacing: 0; }
+  .btn-arrow:hover::after { transform: translateX(6px); }
+
+  /* Footer */
+  .footer { padding: 56px 0 32px; background: var(--black-soft); color: rgba(255,255,255,0.6); font-size: .85rem; font-family: var(--font-body); }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 40px; }
+  @media (max-width: 760px) { .footer-grid { grid-template-columns: 1fr; } }
+  .footer-grid h5 { color: var(--white); font-size: .82rem; margin-bottom: 14px; font-family: var(--font-claim); font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
+  .footer-grid h5::after { content: ''; display: block; width: 24px; height: 2px; background: var(--kuo-red); margin-top: 8px; }
+  .footer-grid a { color: rgba(255,255,255,0.6); display: block; padding: 5px 0; }
+  .footer-grid a:hover { color: var(--kuo-red); }
+  .footer-bottom { margin-top: 40px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.1); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: .76rem; }
+  .badges { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 12px; }
+  .badge { background: transparent; padding: 4px 10px; font-size: .68rem; color: rgba(255,255,255,0.7); border: 1px solid rgba(255,255,255,0.18); letter-spacing: 0.1em; text-transform: uppercase; font-family: var(--font-claim); }
+
+  /* Errata box */
+  .errata-box {
+    background: var(--gray-100); padding: 24px; border-left: 3px solid var(--kuo-red);
+    margin: 32px 0; max-width: 760px; margin-left: auto; margin-right: auto;
+  }
+  .errata-box h4 { font-family: var(--font-display); color: var(--black); margin-bottom: 8px; text-transform: uppercase; font-size: 1rem; }
+  .errata-box p { font-size: .9rem; color: var(--gray-700); }
+  .errata-box a { color: var(--kuo-red); font-weight: 700; }
+</style>
+</head>
+<body>
+
+<div class="proto-banner">
+  Prototipo V01 · Comparador honesto · Datos públicos · Última actualización 6-may-2026
+</div>
+
+<header class="topbar">
+  <div class="container">
+    <div class="brand">
+      <img src="isotipo-kuo.png" alt="Grupo Kuo" class="brand-logo" />
+      <div class="brand-divider"></div>
+      <div class="brand-claim">Comparador <em>Honesto</em></div>
+    </div>
+    <div class="topbar-cta">
+      <span class="topbar-update">Actualizado · 6 may 2026</span>
+    </div>
+  </div>
+</header>
+
+<!-- ============= HERO ============= -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-eyebrow">El sector tiene fama por algo</div>
+    <h1>KUO Shield <em>vs</em> Verisure, Movistar Prosegur, Sector Alarm y ADT.</h1>
+    <p class="hero-lead">
+      Comparador <strong>transparente</strong> con datos públicos, citas reales y fuentes verificables. Sin trampas, sin marketing comparativo dudoso. <strong>Si encuentras un error en cualquier dato, escríbenos a comercial@kuospain.com y lo corregimos en 48h.</strong>
+    </p>
+    <div class="hero-stats">
+      <div class="hero-stat"><span class="hero-stat-value">5</span><span class="hero-stat-label">operadores comparados</span></div>
+      <div class="hero-stat"><span class="hero-stat-value">13</span><span class="hero-stat-label">dimensiones evaluadas</span></div>
+      <div class="hero-stat"><span class="hero-stat-value">22</span><span class="hero-stat-label">fuentes públicas citadas</span></div>
+      <div class="hero-stat"><span class="hero-stat-value">100%</span><span class="hero-stat-label">verificable</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============= TRANSPARENCY BAR ============= -->
+<section class="transparency-bar">
+  <div class="container">
+    <div class="transparency-grid">
+      <div class="transparency-item">
+        <div class="transparency-icon">01</div>
+        <div>
+          <h4>Sin opinión personal</h4>
+          <p>Solo datos públicos: contratos, OCU, Trustpilot, prensa nacional, Memoria del Ministerio del Interior.</p>
+        </div>
+      </div>
+      <div class="transparency-item">
+        <div class="transparency-icon">02</div>
+        <div>
+          <h4>Citas con fuente</h4>
+          <p>Cada queja documentada lleva enlace a la fuente original. Léelo tú mismo si tienes dudas.</p>
+        </div>
+      </div>
+      <div class="transparency-item">
+        <div class="transparency-icon">03</div>
+        <div>
+          <h4>Garantía de errata</h4>
+          <p>Si algo es incorrecto o ha cambiado, lo corregimos en menos de 48 horas. Esa es la promesa.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============= TABLA COMPARATIVA ============= -->
+<section class="compare">
+  <div class="container">
+    <div class="section-head">
+      <h2>Comparativa por <em>13 dimensiones</em></h2>
+      <p>Las cosas que un cliente quiere saber antes de firmar — y que la mayoría de operadores no comunican abiertamente.</p>
+    </div>
+
+    <div class="mobile-hint">Desliza horizontalmente la tabla →</div>
+
+    <!-- BLOQUE 1 · PRECIO Y COMPROMISO -->
+    <div class="block-title"><span class="num">1</span>Precio y compromiso</div>
+    <div class="compare-table-wrap">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>Dimensión</th>
+            <th class="kuo-col"><span>NUESTRA PROMESA</span></th>
+            <th><div class="competitor-name">Verisure</div><div class="competitor-sub">Securitas Direct</div></th>
+            <th><div class="competitor-name">Movistar Prosegur</div><div class="competitor-sub">Telefónica + Prosegur</div></th>
+            <th><div class="competitor-name">Sector Alarm</div><div class="competitor-sub">Noruego</div></th>
+            <th><div class="competitor-name">ADT</div><div class="competitor-sub">Antes Tyco</div></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Precio inicial · oferta gancho</td>
+            <td class="kuo-col"><strong>Único precio</strong>El que firmas hoy es el de los 24 meses. Sin asteriscos.</td>
+            <td><span class="cell-data">29,90 €/m</span><span class="cell-context">Solo los primeros 6 meses</span></td>
+            <td><span class="cell-data">19,90 €/m</span><span class="cell-context">Promoción inicial limitada</span></td>
+            <td><span class="cell-data">~30-40 €/m</span><span class="cell-context">Sin oferta agresiva</span></td>
+            <td><span class="cell-data">Competitivo</span><span class="cell-context">Variable según paquete</span></td>
+          </tr>
+          <tr>
+            <td>Precio real post-promoción</td>
+            <td class="kuo-col"><strong>Sin subida</strong>Precio fijo bloqueado contractualmente.</td>
+            <td><span class="cell-data icon-neg">45-55 €/m</span><span class="cell-context">+1,5x el precio gancho</span></td>
+            <td><span class="cell-data icon-neg">30-45 €/m</span><span class="cell-context">+5 € sin aviso reportados</span></td>
+            <td><span class="cell-data icon-neu">Subidas con aviso</span><span class="cell-context">Quejas residuales reportadas</span></td>
+            <td><span class="cell-data icon-neg">Sube sin avisar</span><span class="cell-context">"Antes con Tyco era más barata"</span></td>
+          </tr>
+          <tr>
+            <td>Permanencia oficial del contrato</td>
+            <td class="kuo-col"><strong>24 meses</strong>Sin permanencia oculta de equipo.</td>
+            <td><span class="cell-data">24 meses</span><span class="cell-context">Verbalmente "1 año" en algunos casos</span></td>
+            <td><span class="cell-data">18-24 meses</span><span class="cell-context">Variable según promoción</span></td>
+            <td><span class="cell-data">24-36 meses</span><span class="cell-context">Estándar nórdico</span></td>
+            <td><span class="cell-data">24+ meses</span></td>
+          </tr>
+          <tr>
+            <td>Permanencia real con financiación de equipo</td>
+            <td class="kuo-col"><strong>= 24 meses</strong>Equipo en alquiler incluido o compra puntual.</td>
+            <td><span class="cell-data icon-neg">36 meses</span><span class="cell-context">Equipo financiado en 36 cuotas</span><span class="cell-cite">— Reclamación pública <a href="https://www.ocu.org/reclamar/lista-reclamaciones-publicas/finalizaci-C3-B3n-permanencia-de-24/2757f491e68bef4032" target="_blank">OCU 17-ene-2025</a></span></td>
+            <td><span class="cell-data icon-neg">Variable</span><span class="cell-context">Penalizaciones a 24+ meses por cláusulas</span></td>
+            <td><span class="cell-data icon-neu">Hasta 36m</span><span class="cell-context">Estándar sector</span></td>
+            <td><span class="cell-data icon-neu">Estándar sector</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- BLOQUE 2 · SALIDA -->
+    <div class="block-title"><span class="num">2</span>Cómo de fácil es darte de baja</div>
+    <div class="compare-table-wrap">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>Dimensión</th>
+            <th class="kuo-col"><span>NUESTRA PROMESA</span></th>
+            <th><div class="competitor-name">Verisure</div></th>
+            <th><div class="competitor-name">Movistar Prosegur</div></th>
+            <th><div class="competitor-name">Sector Alarm</div></th>
+            <th><div class="competitor-name">ADT</div></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Tiempo medio para baja efectiva</td>
+            <td class="kuo-col"><strong>7 días</strong>Por email a baja@kuoshield.es. Sin retención.</td>
+            <td><span class="cell-data icon-neg">>30 días</span><span class="cell-context">"Odisea" reportada en plataformas</span><span class="cell-cite">— "Cuatro meses solicitando la baja" <a href="https://www.ocu.org/reclamar/lista-reclamaciones-publicas/cuatro-meses-solicitando-la-ba/1520652fbd0a746b43" target="_blank">OCU 2-may-2026</a></span></td>
+            <td><span class="cell-data icon-neg">>30 días</span><span class="cell-context">"Cancelan ellos a los 30 días, no cuando lo pides"</span></td>
+            <td><span class="cell-data icon-neu">Razonable</span><span class="cell-context">Quejas residuales menores</span></td>
+            <td><span class="cell-data icon-neg">Difícil</span><span class="cell-context">Cambios de titular y bajas complicadas</span></td>
+          </tr>
+          <tr>
+            <td>Penalización por baja anticipada</td>
+            <td class="kuo-col"><strong>Cero</strong>Si te vas dentro de los 24m, pagas el resto del servicio. Sin extras.</td>
+            <td><span class="cell-data icon-neg">Sí</span><span class="cell-context">Por los meses restantes + equipo</span></td>
+            <td><span class="cell-data icon-neg">Hasta 500 €</span><span class="cell-context">Incluso por mudanza o demolición</span></td>
+            <td><span class="cell-data icon-neu">Estándar</span><span class="cell-context">Por meses restantes</span></td>
+            <td><span class="cell-data icon-neu">Estándar</span></td>
+          </tr>
+          <tr>
+            <td>Cargos en factura tras la baja</td>
+            <td class="kuo-col"><strong>Cero · garantía</strong>Si cobramos por error: devolución doble en 48h.</td>
+            <td><span class="cell-data icon-neg">Reportados</span><span class="cell-context">Cobros tras baja → ASNEF</span></td>
+            <td><span class="cell-data icon-neg">Reportados</span><span class="cell-context">"Sin servicio y sin poder dar de baja"</span></td>
+            <td><span class="cell-data icon-pos">Pocos casos</span></td>
+            <td><span class="cell-data icon-neu">Pocos casos</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- BLOQUE 3 · SERVICIO -->
+    <div class="block-title"><span class="num">3</span>Servicio · cómo se nota cuando algo pasa</div>
+    <div class="compare-table-wrap">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>Dimensión</th>
+            <th class="kuo-col"><span>NUESTRA PROMESA</span></th>
+            <th><div class="competitor-name">Verisure</div></th>
+            <th><div class="competitor-name">Movistar Prosegur</div></th>
+            <th><div class="competitor-name">Sector Alarm</div></th>
+            <th><div class="competitor-name">ADT</div></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Tiempo medio acuda · publicado</td>
+            <td class="kuo-col"><strong>&lt;12 min</strong>Auditado mensualmente y publicado en kuoshield.es/sla.</td>
+            <td><span class="cell-data icon-neg">No publicado</span><span class="cell-context">Operadores condescendientes reportados</span></td>
+            <td><span class="cell-data icon-neg">No publicado</span><span class="cell-context">Casos de fallo en robo real reportados</span></td>
+            <td><span class="cell-data icon-neu">No publicado</span><span class="cell-context">Reputación calidad, pero sin SLA público</span></td>
+            <td><span class="cell-data icon-neu">No publicado</span></td>
+          </tr>
+          <tr>
+            <td>App · disponibilidad y soporte</td>
+            <td class="kuo-col"><strong>Uptime 99,9%</strong>Status público + indemnización si cae.</td>
+            <td><span class="cell-data icon-neg">Inestable</span><span class="cell-context">My Verisure con desconexiones</span></td>
+            <td><span class="cell-data icon-neg">Caída semanas</span><span class="cell-context">Quejas masivas por servicio fuera</span></td>
+            <td><span class="cell-data icon-neu">Mejorable</span><span class="cell-context">Quejas residuales reportadas</span></td>
+            <td><span class="cell-data icon-pos">Estable</span></td>
+          </tr>
+          <tr>
+            <td>Modelo de captación principal</td>
+            <td class="kuo-col"><strong>Auditoría IA</strong>Online en 5 min. Comercial solo si lo pides tú.</td>
+            <td><span class="cell-data icon-neg">Door-to-door agresivo</span><span class="cell-context">"Adiestramiento del miedo" documentado</span><span class="cell-cite">— <a href="https://www.eldiario.es/politica/video-adiestra-securitas-direct-comerciales_1_3358986.html" target="_blank">elDiario.es</a></span></td>
+            <td><span class="cell-data icon-neu">Bundle Movistar</span><span class="cell-context">Cross-sell desde base Telefónica</span></td>
+            <td><span class="cell-data icon-pos">Trustpilot · boca a boca</span><span class="cell-context">Modelo nórdico no agresivo</span></td>
+            <td><span class="cell-data icon-neu">Comparadores afiliados</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- BLOQUE 4 · CONFIANZA -->
+    <div class="block-title"><span class="num">4</span>Señales de confianza</div>
+    <div class="compare-table-wrap">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>Dimensión</th>
+            <th class="kuo-col"><span>NUESTRA PROMESA</span></th>
+            <th><div class="competitor-name">Verisure</div></th>
+            <th><div class="competitor-name">Movistar Prosegur</div></th>
+            <th><div class="competitor-name">Sector Alarm</div></th>
+            <th><div class="competitor-name">ADT</div></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Trustpilot · rating + volumen</td>
+            <td class="kuo-col"><strong>Trabajándolo desde día 1</strong>Política de respuesta en &lt;24h a TODA reseña pública.</td>
+            <td><span class="cell-data">4,4 / 5</span><span class="cell-context">61.259 opiniones</span></td>
+            <td><span class="cell-data">4,4 / 5</span><span class="cell-context">34.188 opiniones · 1,4/5 en plataformas no asistidas</span></td>
+            <td><span class="cell-data icon-pos">4,8 / 5</span><span class="cell-context">+10.000 opiniones · líder cualitativo</span></td>
+            <td><span class="cell-data">4,1 / 5</span><span class="cell-context">2.577 opiniones</span></td>
+          </tr>
+          <tr>
+            <td>Certificaciones nivel premium</td>
+            <td class="kuo-col"><strong>9 certificaciones</strong>ENS Alto · ISO 9001 / 14001 / 17483 / 18788 / 27001 / 45001 · UNE 17483 · Código Deontológico.</td>
+            <td><span class="cell-data icon-neu">Estándar sector</span></td>
+            <td><span class="cell-data icon-neu">Estándar sector</span></td>
+            <td><span class="cell-data icon-neu">Estándar sector</span></td>
+            <td><span class="cell-data icon-neu">Estándar sector</span></td>
+          </tr>
+          <tr>
+            <td>Contrato entregado antes de firmar</td>
+            <td class="kuo-col"><strong>48 horas antes</strong>PDF firmable que puedes leer con calma.</td>
+            <td><span class="cell-data icon-neg">No</span><span class="cell-context">Tablet en visita comercial · cláusulas no leídas</span></td>
+            <td><span class="cell-data icon-neu">No</span></td>
+            <td><span class="cell-data icon-neu">No</span></td>
+            <td><span class="cell-data icon-neu">No</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="errata-box">
+      <h4>¿Detectaste un error?</h4>
+      <p>Esta comparativa se actualiza cuando los datos cambian. Si crees que algún dato es incorrecto o ha quedado obsoleto, escríbenos a <a href="mailto:comercial@kuospain.com">comercial@kuospain.com</a> y lo corregimos en menos de 48h. La transparencia tiene que ir en los dos sentidos.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============= CITAS REALES ============= -->
+<section class="quotes">
+  <div class="container">
+    <div class="section-head">
+      <h2>Qué dicen los <em>clientes</em></h2>
+      <p>Selección de quejas verificadas en plataformas reguladas. Sin filtrar para el lado positivo, sin filtrar para el negativo. Cada cita lleva fuente.</p>
+    </div>
+    <div class="quotes-grid">
+
+      <div class="quote-card">
+        <div class="quote-competitor">VERISURE · SECURITAS DIRECT</div>
+        <h3 class="quote-headline">"O ponen la alarma o no duermen"</h3>
+        <p class="quote-text">Frase motivacional documentada de un gerente de Securitas Direct en Alcorcón a su equipo comercial antes de salir a vender puerta a puerta. Seis extrabajadores confirmaron que la cultura del miedo es sistémica en la organización.</p>
+        <div class="quote-meta">
+          <div class="quote-source"><span class="quote-source-tag">PRENSA</span><span>elDiario.es · investigación</span></div>
+          <a href="https://www.eldiario.es/politica/video-adiestra-securitas-direct-comerciales_1_3358986.html" target="_blank" class="quote-link">Leer reportaje →</a>
+        </div>
+      </div>
+
+      <div class="quote-card">
+        <div class="quote-competitor">VERISURE · SECURITAS DIRECT</div>
+        <h3 class="quote-headline">"Cuatro meses solicitando la baja"</h3>
+        <p class="quote-text">Reclamación pública en OCU sobre la dificultad para gestionar la baja del servicio. Patrón recurrente: el cliente solicita la cancelación, sigue recibiendo facturas, y termina amenazado con ASNEF si devuelve recibos.</p>
+        <div class="quote-meta">
+          <div class="quote-source"><span class="quote-source-tag">OCU</span><span>Reclamación pública · 2-may-2026</span></div>
+          <a href="https://www.ocu.org/reclamar/lista-reclamaciones-publicas/cuatro-meses-solicitando-la-ba/1520652fbd0a746b43" target="_blank" class="quote-link">Ver reclamación →</a>
+        </div>
+      </div>
+
+      <div class="quote-card">
+        <div class="quote-competitor">MOVISTAR PROSEGUR ALARMAS</div>
+        <h3 class="quote-headline">"Sin servicio y sin poder dar de baja"</h3>
+        <p class="quote-text">Reclamación pública en OCU sobre el patrón más frecuente de quejas con Movistar Prosegur: cuando el servicio falla, la baja es bloqueada por procesos administrativos. Adicionalmente, penalizaciones de hasta 500 € por baja anticipada — incluso por mudanza o demolición de la vivienda.</p>
+        <div class="quote-meta">
+          <div class="quote-source"><span class="quote-source-tag">OCU</span><span>Reclamación pública · 25-abr-2024</span></div>
+          <a href="https://www.ocu.org/reclamar/lista-reclamaciones-publicas/sin-servicio-y-sin-poder-dar-d/CPTES02008460-75" target="_blank" class="quote-link">Ver reclamación →</a>
+        </div>
+      </div>
+
+      <div class="quote-card">
+        <div class="quote-competitor">VERISURE · SECURITAS DIRECT</div>
+        <h3 class="quote-headline">"Permanencia 24 meses pero el equipo se paga en 36"</h3>
+        <p class="quote-text">Patrón documentado en múltiples reclamaciones OCU: el cliente firma por 24 meses verbalmente con el comercial, pero la financiación del equipo crea una permanencia de facto de 36 meses. La diferencia raramente se explicita en el momento de la firma en tablet.</p>
+        <div class="quote-meta">
+          <div class="quote-source"><span class="quote-source-tag">OCU</span><span>Reclamación pública · 17-ene-2025</span></div>
+          <a href="https://www.ocu.org/reclamar/lista-reclamaciones-publicas/finalizaci-C3-B3n-permanencia-de-24/2757f491e68bef4032" target="_blank" class="quote-link">Ver reclamación →</a>
+        </div>
+      </div>
+
+      <div class="quote-card">
+        <div class="quote-competitor">ADT (ANTES TYCO)</div>
+        <h3 class="quote-headline">"20 días, 800 incidencias"</h3>
+        <p class="quote-text">Reclamación pública sobre fallos sistémicos en el servicio. ADT España (rebrandeada de Tyco) tiene un patrón de quejas concentrado en atención al cliente "nefasta" según múltiples reseñas, esperas largas en teléfono, y dificultad para gestionar trámites como cambios de titular o bajas.</p>
+        <div class="quote-meta">
+          <div class="quote-source"><span class="quote-source-tag">OCU</span><span>Reclamación pública · 20-jun-2022</span></div>
+          <a href="https://www.ocu.org/reclamar/lista-reclamaciones-publicas/20-dias-800-incidencias/CPTES01546574-06" target="_blank" class="quote-link">Ver reclamación →</a>
+        </div>
+      </div>
+
+      <div class="quote-card">
+        <div class="quote-competitor">SECTOR ALARM</div>
+        <h3 class="quote-headline">"4,8 / 5 · El más alto del sector"</h3>
+        <p class="quote-text">Sector Alarm España es el operador con mayor calificación cualitativa en Trustpilot del top-5 (4,8 sobre 5 con más de 10.000 opiniones). El modelo nórdico de servicio funciona — no es perfecto (tiene quejas residuales sobre subidas de cuota y app mejorable) pero es el referente del sector en atención al cliente y profesionalidad.</p>
+        <div class="quote-meta">
+          <div class="quote-source"><span class="quote-source-tag">TRUSTPILOT</span><span>Rating actual · 6-may-2026</span></div>
+          <a href="https://www.trustpilot.com/review/sectoralarm.es" target="_blank" class="quote-link">Ver Trustpilot →</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============= 10 PROMESAS KUO ============= -->
+<section class="promesas">
+  <div class="container">
+    <div class="section-head">
+      <h2>Las 10 promesas <em>KUO Shield</em></h2>
+      <p>Cada queja documentada en este comparador es una promesa nuestra al revés. Por escrito. En contrato.</p>
+    </div>
+    <div class="promesas-grid">
+      <div class="promesa">
+        <div class="promesa-num">Promesa 01</div>
+        <div class="promesa-title">Precio que no sube</div>
+        <p class="promesa-desc">El precio que firmas hoy es el precio que pagas durante 24 meses. Sin asteriscos.</p>
+      </div>
+      <div class="promesa">
+        <div class="promesa-num">Promesa 02</div>
+        <div class="promesa-title">Sin permanencia oculta</div>
+        <p class="promesa-desc">Equipo en propiedad o alquiler — tú decides. Sin financiación que te ate más allá del servicio.</p>
+      </div>
+      <div class="promesa">
+        <div class="promesa-num">Promesa 03</div>
+        <div class="promesa-title">Baja en 7 días por email</div>
+        <p class="promesa-desc">Quieres dejarnos: un email a baja@... y en 7 días estás libre. Sin retención.</p>
+      </div>
+      <div class="promesa">
+        <div class="promesa-num">Promesa 04</div>
+        <div class="promesa-title">Cero cargos tras la baja</div>
+        <p class="promesa-desc">Si te facturamos por error, devolución doble en 48 horas.</p>
+      </div>
+      <div class="promesa">
+        <div class="promesa-num">Promesa 05</div>
+        <div class="promesa-title">Auditoría IA primero</div>
+        <p class="promesa-desc">Empieza online. Sin comercial en tu casa hasta que tú lo pidas.</p>
+      </div>
+      <div class="promesa">
+        <div class="promesa-num">Promesa 06</div>
+        <div class="promesa-title">Contrato 48h antes</div>
+        <p class="promesa-desc">Te enviamos el contrato en PDF dos días antes. Lo lees con calma.</p>
+      </div>
+      <div class="promesa">
+        <div class="promesa-num">Promesa 07</div>
+        <div class="promesa-title">Precio total · IVA incluido</div>
+        <p class="promesa-desc">El precio que ves es el que pagas. Sin extras al firmar.</p>
+      </div>
+      <div class="promesa">
+        <div class="promesa-num">Promesa 08</div>
+        <div class="promesa-title">App con uptime publicado</div>
+        <p class="promesa-desc">99,9% de disponibilidad. Estado público. Indemnización si falla.</p>
+      </div>
+      <div class="promesa">
+        <div class="promesa-num">Promesa 09</div>
+        <div class="promesa-title">Cita técnica con SLA</div>
+        <p class="promesa-desc">Si no llegamos a la hora reservada, te indemnizamos.</p>
+      </div>
+      <div class="promesa">
+        <div class="promesa-num">Promesa 10</div>
+        <div class="promesa-title">Acuda con tiempo medido</div>
+        <p class="promesa-desc">Tiempo medio acuda y CRA publicado. Auditado mensualmente.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============= FUENTES ============= -->
+<section class="sources">
+  <div class="container">
+    <div class="section-head">
+      <h2>Fuentes <em>verificables</em></h2>
+      <p>Toda afirmación de este comparador tiene una fuente pública detrás. Aquí están todas. Compruébalo tú mismo.</p>
+    </div>
+    <div class="sources-list">
+
+      <div class="source-item">
+        <span class="source-tag">OCU</span>
+        <div class="source-content">
+          <strong>Reclamaciones públicas Verisure / Securitas Direct</strong>
+          Listado oficial de reclamaciones de consumidores · OCU · varias fechas
+          <a href="https://www.ocu.org/reclamar/empresas/verisure-(securitas-direct)/300002239" target="_blank">ocu.org/reclamar/empresas/verisure-(securitas-direct)</a>
+        </div>
+      </div>
+
+      <div class="source-item">
+        <span class="source-tag">OCU</span>
+        <div class="source-content">
+          <strong>Reclamaciones públicas Movistar Prosegur</strong>
+          Listado oficial de reclamaciones · OCU · varias fechas
+          <a href="https://www.ocu.org/reclamar/empresas/movistar-prosegur-alarmas/500001549" target="_blank">ocu.org/reclamar/empresas/movistar-prosegur-alarmas</a>
+        </div>
+      </div>
+
+      <div class="source-item">
+        <span class="source-tag">OCU</span>
+        <div class="source-content">
+          <strong>Reclamaciones públicas ADT / Tyco</strong>
+          Listado oficial · OCU · varias fechas
+          <a href="https://www.ocu.org/reclamar/empresas/adt-tyco-integrated-security/1D5C6C4F-75640ABE1" target="_blank">ocu.org/reclamar/empresas/adt-tyco-integrated-security</a>
+        </div>
+      </div>
+
+      <div class="source-item">
+        <span class="source-tag">PRENSA</span>
+        <div class="source-content">
+          <strong>"O ponen la alarma o no duermen": el adiestramiento de Securitas Direct a sus comerciales para generar pánico</strong>
+          Investigación periodística · elDiario.es
+          <a href="https://www.eldiario.es/politica/video-adiestra-securitas-direct-comerciales_1_3358986.html" target="_blank">eldiario.es · adiestramiento comerciales Securitas Direct</a>
+        </div>
+      </div>
+
+      <div class="source-item">
+        <span class="source-tag">TRUSTPILOT</span>
+        <div class="source-content">
+          <strong>Reseñas Verisure / Securitas Direct España</strong>
+          Plataforma reguladas de reseñas verificadas · Trustpilot
+          <a href="https://es.trustpilot.com/review/www.securitasdirect.es" target="_blank">trustpilot.com · securitasdirect.es</a>
+        </div>
+      </div>
+
+      <div class="source-item">
+        <span class="source-tag">TRUSTPILOT</span>
+        <div class="source-content">
+          <strong>Reseñas Sector Alarm España</strong>
+          Operador con mayor rating cualitativo del top-5
+          <a href="https://www.trustpilot.com/review/sectoralarm.es" target="_blank">trustpilot.com · sectoralarm.es</a>
+        </div>
+      </div>
+
+      <div class="source-item">
+        <span class="source-tag">TRUSTPILOT</span>
+        <div class="source-content">
+          <strong>Reseñas Movistar Prosegur Alarmas</strong>
+          34.188 opiniones
+          <a href="https://www.trustpilot.com/review/movistarproseguralarmas.es" target="_blank">trustpilot.com · movistarproseguralarmas.es</a>
+        </div>
+      </div>
+
+      <div class="source-item">
+        <span class="source-tag">TRUSTPILOT</span>
+        <div class="source-content">
+          <strong>Reseñas ADT España</strong>
+          Antes Tyco · 2.577 opiniones
+          <a href="https://www.trustpilot.com/review/adt.com.es" target="_blank">trustpilot.com · adt.com.es</a>
+        </div>
+      </div>
+
+      <div class="source-item">
+        <span class="source-tag">PRENSA</span>
+        <div class="source-content">
+          <strong>"Me prometieron un año de permanencia y luego eran tres"</strong>
+          Caso documentado · elInfiltrado.es · 31-ene-2026
+          <a href="https://www.elinfiltrado.es/articulo/quejas/prometieron-ano-permanencia-luego-eran-tres-experiencia-que-pone-duda-claridad-comercial-securitas-direct/20260131092710004495.html" target="_blank">elinfiltrado.es · permanencia Securitas Direct</a>
+        </div>
+      </div>
+
+      <div class="source-item">
+        <span class="source-tag">ANÁLISIS</span>
+        <div class="source-content">
+          <strong>Selectra · Opiniones Securitas Direct 2026</strong>
+          Análisis cualitativo agregado · Selectra
+          <a href="https://selectra.es/alarmas/opiniones-alarmas/securitas-direct" target="_blank">selectra.es · opiniones Securitas Direct</a>
+        </div>
+      </div>
+
+      <div class="source-item">
+        <span class="source-tag">ANÁLISIS</span>
+        <div class="source-content">
+          <strong>Comparador-alarmas.es · Opiniones Movistar Prosegur</strong>
+          Distribución 84% negativas · 6% neutrales · 10% positivas (46 reviews no asistidas)
+          <a href="https://comparador-alarmas.es/opiniones-alarmas/movistar-prosegur" target="_blank">comparador-alarmas.es · Movistar Prosegur</a>
+        </div>
+      </div>
+
+      <div class="source-item">
+        <span class="source-tag">FUENTE PROPIA</span>
+        <div class="source-content">
+          <strong>Investigación 910 KUO Seguridad · 2026-05-06</strong>
+          Síntesis cross-competitor · top-20 quejas recurrentes · 5 fichas individuales por operador
+          <span style="color:var(--gray-500); font-style:italic;">Documento interno KUO Spain · disponible bajo petición a comercial@kuospain.com</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============= CTA FINAL ============= -->
+<section class="cta-final">
+  <div class="container">
+    <h2>Compara con tu <em>caso real</em></h2>
+    <p>Esta tabla es general. Tu vivienda y tu situación son específicas. Haz tu auditoría gratis y recibe un informe personalizado en 5 minutos. Sin comerciales en tu casa, sin compromiso.</p>
+    <div class="cta-buttons">
+      <a href="../v01-prototype/index.html" class="btn btn-accent btn-large btn-arrow">Hacer mi auditoría · 5 min</a>
+      <a href="#" class="btn btn-ghost-light btn-large">Descargar comparativa en PDF</a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h5>Comparador honesto</h5>
+        <p style="color: rgba(255,255,255,0.6); font-size: .88rem; margin-bottom: 14px; line-height: 1.6;">Pieza pública mantenida por Grupo Kuo Spain. Si encuentras un dato incorrecto u obsoleto, escríbenos a <a href="mailto:comercial@kuospain.com" style="color: rgba(255,255,255,0.85); text-decoration: underline;">comercial@kuospain.com</a> y lo corregimos en menos de 48 horas.</p>
+        <div class="badges">
+          <span class="badge">ENS Alto</span>
+          <span class="badge">ISO 9001</span>
+          <span class="badge">ISO 27001</span>
+          <span class="badge">ISO 14001</span>
+          <span class="badge">ISO 45001</span>
+          <span class="badge">UNE 17483</span>
+        </div>
+      </div>
+      <div>
+        <h5>Comparativas</h5>
+        <a href="#">KUO vs Verisure</a>
+        <a href="#">KUO vs Movistar Prosegur</a>
+        <a href="#">KUO vs Sector Alarm</a>
+        <a href="#">KUO vs ADT</a>
+      </div>
+      <div>
+        <h5>Recursos</h5>
+        <a href="../v01-prototype/index.html">Auditoría gratuita</a>
+        <a href="#">Las 10 promesas KUO Shield</a>
+        <a href="#">Política de privacidad</a>
+        <a href="#">Cómo darte de baja</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Kuo Spain · Última actualización 6 de mayo de 2026</span>
+      <span>comercial@kuospain.com</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Brief Ejecutivo · Subproyecto 910 KUO Seguridad · 6 may 2026</title>
+<link rel="icon" href="isotipo-kuo.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --black: #000000;
+    --black-soft: #1A1A1A;
+    --kuo-red: #FF0000;
+    --kuo-red-dark: #CC0000;
+    --white: #FFFFFF;
+    --gray-50: #FAFAFA;
+    --gray-100: #F4F4F4;
+    --gray-200: #EAEAEA;
+    --gray-300: #D4D4D4;
+    --gray-500: #737373;
+    --gray-700: #404040;
+    --font-display: 'Oswald', 'Arial Narrow', sans-serif;
+    --font-claim:   'Montserrat', -apple-system, sans-serif;
+    --font-body:    'Open Sans', -apple-system, sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #E5E5E5; font-family: var(--font-body); color: var(--black); line-height: 1.45; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+  /* Pantalla: fondo gris con páginas como cartas */
+  .toolbar {
+    background: var(--black); color: var(--white); padding: 14px 24px;
+    display: flex; justify-content: space-between; align-items: center;
+    position: sticky; top: 0; z-index: 100;
+    border-bottom: 3px solid var(--kuo-red);
+  }
+  .toolbar-title { font-family: var(--font-claim); font-size: .8rem; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; }
+  .toolbar-title em { color: var(--kuo-red); font-style: normal; font-weight: 700; }
+  .toolbar-actions { display: flex; gap: 12px; }
+  .toolbar-btn {
+    background: var(--kuo-red); color: var(--white); padding: 8px 16px;
+    font-family: var(--font-claim); font-size: .72rem; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase; border: none; cursor: pointer;
+    text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+  }
+  .toolbar-btn:hover { background: var(--kuo-red-dark); }
+  .toolbar-btn-ghost {
+    background: transparent; border: 1px solid rgba(255,255,255,0.3); color: var(--white);
+  }
+  .toolbar-btn-ghost:hover { background: rgba(255,255,255,0.1); }
+
+  .doc-wrap {
+    padding: 32px 16px 64px; display: flex; flex-direction: column; align-items: center; gap: 32px;
+  }
+
+  /* Página A4 */
+  .page {
+    width: 210mm; min-height: 297mm; background: var(--white);
+    padding: 14mm 14mm 12mm 14mm;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.15);
+    position: relative;
+    page-break-after: always;
+    display: flex; flex-direction: column;
+  }
+  .page:last-child { page-break-after: auto; }
+
+  /* Header de página */
+  .page-header {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-bottom: 8px; border-bottom: 3px solid var(--kuo-red); margin-bottom: 14px;
+  }
+  .page-header-brand { display: flex; align-items: center; gap: 12px; }
+  .page-header-brand img { height: 30px; width: auto; }
+  .page-header-meta { text-align: right; }
+  .page-header-title { font-family: var(--font-claim); font-size: 9px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--black); }
+  .page-header-sub { font-family: var(--font-claim); font-size: 8px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gray-500); margin-top: 2px; }
+
+  /* Headline grande p1 */
+  .doc-eyebrow {
+    font-family: var(--font-claim); font-size: 9px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--kuo-red); font-weight: 700;
+    margin-bottom: 6px; display: flex; align-items: center; gap: 8px;
+  }
+  .doc-eyebrow::before { content: ''; width: 16px; height: 2px; background: var(--kuo-red); }
+  .doc-h1 {
+    font-family: var(--font-display); font-size: 26px; line-height: 1.05;
+    font-weight: 700; text-transform: uppercase; color: var(--black);
+    margin-bottom: 6px; letter-spacing: -0.005em;
+  }
+  .doc-h1 em { color: var(--kuo-red); font-style: normal; }
+  .doc-subtitle {
+    font-family: var(--font-body); font-size: 11px; color: var(--gray-700);
+    line-height: 1.5; margin-bottom: 14px; max-width: 95%;
+  }
+
+  /* Section heads */
+  .sec {
+    margin-bottom: 12px;
+  }
+  .sec-head {
+    display: flex; align-items: baseline; gap: 12px; margin-bottom: 8px;
+    border-bottom: 1px solid var(--gray-200); padding-bottom: 4px;
+  }
+  .sec-num {
+    font-family: var(--font-display); font-size: 10px; font-weight: 700; color: var(--kuo-red);
+    letter-spacing: 0.1em; min-width: 32px;
+  }
+  .sec-title {
+    font-family: var(--font-display); font-size: 13px; font-weight: 600;
+    text-transform: uppercase; color: var(--black); letter-spacing: 0.005em; flex: 1;
+  }
+  .sec-aside { font-family: var(--font-claim); font-size: 8px; color: var(--gray-500); letter-spacing: 0.1em; text-transform: uppercase; font-weight: 500; }
+
+  /* Insight quote */
+  .insight {
+    background: var(--black); color: var(--white); padding: 14px 18px;
+    border-left: 4px solid var(--kuo-red); margin-bottom: 8px;
+  }
+  .insight-quote {
+    font-family: var(--font-display); font-size: 13px; line-height: 1.3;
+    color: var(--white); margin-bottom: 6px; font-weight: 500;
+  }
+  .insight-quote em { color: var(--kuo-red); font-style: normal; }
+  .insight-source {
+    font-family: var(--font-claim); font-size: 8px; color: rgba(255,255,255,0.6);
+    letter-spacing: 0.1em; text-transform: uppercase;
+  }
+  .insight-context {
+    font-family: var(--font-body); font-size: 9.5px; color: var(--gray-700);
+    line-height: 1.5; margin-top: 6px;
+  }
+  .insight-context strong { color: var(--black); }
+
+  /* 4 piezas grid */
+  .pieces-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .piece {
+    border: 1px solid var(--gray-200); padding: 10px 12px; border-left: 3px solid var(--kuo-red);
+    background: var(--gray-50);
+  }
+  .piece-num {
+    font-family: var(--font-display); font-size: 10px; color: var(--kuo-red); font-weight: 600;
+    letter-spacing: 0.08em; margin-bottom: 2px;
+  }
+  .piece-title {
+    font-family: var(--font-display); font-size: 11.5px; font-weight: 600; text-transform: uppercase;
+    color: var(--black); margin-bottom: 4px; line-height: 1.2;
+  }
+  .piece-desc {
+    font-family: var(--font-body); font-size: 9.5px; color: var(--gray-700);
+    line-height: 1.45;
+  }
+  .piece-tag {
+    display: inline-block; font-family: var(--font-claim); font-size: 7px;
+    background: var(--black); color: var(--kuo-red); padding: 2px 6px; letter-spacing: 0.1em;
+    text-transform: uppercase; font-weight: 700; margin-top: 4px;
+  }
+
+  /* 10 promesas compactas */
+  .promesas-strip { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
+  .promesa-mini {
+    background: var(--gray-50); border: 1px solid var(--gray-200);
+    border-top: 2px solid var(--kuo-red); padding: 6px 8px;
+  }
+  .promesa-mini-num {
+    font-family: var(--font-display); font-size: 8.5px; color: var(--kuo-red);
+    font-weight: 700; letter-spacing: 0.08em;
+  }
+  .promesa-mini-title {
+    font-family: var(--font-display); font-size: 9px; color: var(--black);
+    text-transform: uppercase; line-height: 1.15; font-weight: 600; margin-top: 2px;
+  }
+
+  /* Footer de página */
+  .page-footer {
+    margin-top: auto; padding-top: 8px; border-top: 1px solid var(--gray-200);
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: var(--font-claim); font-size: 8px; color: var(--gray-500);
+    letter-spacing: 0.1em; text-transform: uppercase;
+  }
+  .page-num { font-weight: 700; color: var(--black); }
+
+  /* Roadmap timeline */
+  .roadmap-grid {
+    display: grid; grid-template-columns: repeat(7, 1fr); gap: 0;
+    margin-top: 4px; border: 1px solid var(--gray-200);
+  }
+  .roadmap-step {
+    padding: 8px 10px; border-right: 1px solid var(--gray-200);
+    background: var(--white); position: relative;
+  }
+  .roadmap-step:last-child { border-right: none; }
+  .roadmap-step-week {
+    font-family: var(--font-claim); font-size: 7.5px; font-weight: 700; color: var(--kuo-red);
+    letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 2px;
+  }
+  .roadmap-step-name {
+    font-family: var(--font-display); font-size: 9px; color: var(--black);
+    text-transform: uppercase; line-height: 1.15; font-weight: 600;
+  }
+
+  /* Decisiones list */
+  .decisions-list {
+    list-style: none; counter-reset: decisions;
+  }
+  .decisions-list li {
+    counter-increment: decisions;
+    padding: 8px 0 8px 32px; position: relative;
+    border-bottom: 1px solid var(--gray-200);
+  }
+  .decisions-list li:last-child { border-bottom: none; }
+  .decisions-list li::before {
+    content: counter(decisions, decimal-leading-zero);
+    position: absolute; left: 0; top: 8px;
+    font-family: var(--font-display); font-size: 14px; font-weight: 700;
+    color: var(--kuo-red); line-height: 1;
+  }
+  .decisions-title {
+    font-family: var(--font-display); font-size: 11px; font-weight: 600;
+    color: var(--black); text-transform: uppercase; line-height: 1.2;
+    margin-bottom: 2px;
+  }
+  .decisions-meta {
+    font-family: var(--font-body); font-size: 9px; color: var(--gray-700);
+    line-height: 1.4;
+  }
+  .decisions-tag {
+    display: inline-block; font-family: var(--font-claim); font-size: 7px;
+    background: var(--black); color: var(--white); padding: 2px 6px;
+    letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600;
+    margin-top: 3px; margin-right: 4px;
+  }
+  .decisions-tag.tag-blocker { background: var(--kuo-red); }
+
+  /* Inversión y ROI 2 columnas */
+  .roi-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+  }
+  .roi-card {
+    border: 1px solid var(--gray-200); padding: 10px 12px;
+    border-top: 3px solid var(--kuo-red);
+  }
+  .roi-card.dark {
+    background: var(--black); color: var(--white); border-color: var(--black);
+  }
+  .roi-card-label {
+    font-family: var(--font-claim); font-size: 8px; letter-spacing: 0.18em;
+    text-transform: uppercase; font-weight: 700; color: var(--kuo-red); margin-bottom: 6px;
+  }
+  .roi-card.dark .roi-card-label { color: var(--kuo-red); }
+  .roi-list {
+    list-style: none;
+  }
+  .roi-list li {
+    padding: 4px 0; font-family: var(--font-body); font-size: 9.5px;
+    color: var(--gray-700); line-height: 1.45;
+    display: grid; grid-template-columns: 1fr auto; gap: 12px;
+  }
+  .roi-card.dark .roi-list li { color: rgba(255,255,255,0.85); border-color: rgba(255,255,255,0.1); }
+  .roi-list li strong {
+    font-family: var(--font-display); color: var(--black); white-space: nowrap; font-size: 10px;
+  }
+  .roi-card.dark .roi-list li strong { color: var(--kuo-red); }
+  .roi-total {
+    font-family: var(--font-display); font-size: 12px; color: var(--black);
+    text-transform: uppercase; padding-top: 6px; margin-top: 4px;
+    border-top: 1px solid var(--gray-200);
+    display: flex; justify-content: space-between; font-weight: 700;
+  }
+  .roi-card.dark .roi-total { color: var(--white); border-color: rgba(255,255,255,0.2); }
+  .roi-card.dark .roi-total strong { color: var(--kuo-red); }
+
+  /* Próximos pasos */
+  .next-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .next-card {
+    border: 1px solid var(--gray-200); padding: 10px 12px;
+    border-left: 3px solid var(--kuo-red);
+  }
+  .next-card-title {
+    font-family: var(--font-display); font-size: 11px; font-weight: 600;
+    text-transform: uppercase; color: var(--black); margin-bottom: 6px;
+  }
+  .next-card ul {
+    list-style: none;
+  }
+  .next-card ul li {
+    padding: 3px 0 3px 14px; position: relative;
+    font-family: var(--font-body); font-size: 9.5px; color: var(--gray-700); line-height: 1.45;
+  }
+  .next-card ul li::before {
+    content: '→'; position: absolute; left: 0;
+    color: var(--kuo-red); font-weight: 700;
+  }
+
+  /* Contact stripe */
+  .contact-stripe {
+    background: var(--black); color: var(--white); padding: 10px 14px;
+    border-top: 3px solid var(--kuo-red); margin-top: 8px;
+    display: grid; grid-template-columns: 1fr auto; gap: 14px; align-items: center;
+  }
+  .contact-name {
+    font-family: var(--font-display); font-size: 11px; font-weight: 600;
+    text-transform: uppercase;
+  }
+  .contact-email {
+    font-family: var(--font-claim); font-size: 9px; color: var(--kuo-red);
+    letter-spacing: 0.1em; font-weight: 600;
+  }
+  .contact-meta {
+    font-family: var(--font-claim); font-size: 7.5px; color: rgba(255,255,255,0.6);
+    letter-spacing: 0.1em; text-transform: uppercase; text-align: right;
+  }
+
+  /* Print rules */
+  @page { size: A4 portrait; margin: 0; }
+  @media print {
+    html, body { background: var(--white); }
+    .toolbar { display: none; }
+    .doc-wrap { padding: 0; gap: 0; }
+    .page {
+      box-shadow: none; margin: 0; width: 210mm; min-height: 297mm; max-width: none;
+      page-break-after: always;
+    }
+    .page:last-child { page-break-after: auto; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Toolbar (solo pantalla) -->
+<div class="toolbar">
+  <div class="toolbar-title">Brief Ejecutivo · Subproyecto 910 KUO <em>Seguridad</em> · 2 páginas A4</div>
+  <div class="toolbar-actions">
+    <button class="toolbar-btn" onclick="window.print()">Imprimir / Guardar como PDF</button>
+    <a class="toolbar-btn toolbar-btn-ghost" href="../v01-prototype/index.html">← Volver al prototipo</a>
+  </div>
+</div>
+
+<div class="doc-wrap">
+
+  <!-- ============================================================
+       PÁGINA 1 · INSIGHT + 4 PIEZAS + 10 PROMESAS
+       ============================================================ -->
+  <div class="page">
+
+    <header class="page-header">
+      <div class="page-header-brand">
+        <img src="isotipo-kuo.png" alt="Grupo Kuo" />
+        <div>
+          <div class="page-header-title">Subproyecto 910 KUO Seguridad</div>
+          <div class="page-header-sub">Brief ejecutivo · Joan Marquez Sotoca</div>
+        </div>
+      </div>
+      <div class="page-header-meta">
+        <div class="page-header-title">6 mayo 2026</div>
+        <div class="page-header-sub">Confidencial · Para Begoña Jausas + JADJ</div>
+      </div>
+    </header>
+
+    <!-- Hero -->
+    <div class="doc-eyebrow">Lead magnet propietario · Captación digital seguridad</div>
+    <h1 class="doc-h1">Cómo Grupo Kuo puede captar leads B2C y B2B con un funnel digital que <em>ningún competidor</em> tiene en España.</h1>
+    <p class="doc-subtitle">
+      Resumen ejecutivo del avance del subproyecto vertical 910 KUO Seguridad en sesión del 6-may-2026. Lo que se ha construido, qué decisiones necesitamos validar, y qué viene a continuación. Todo navegable bajo petición.
+    </p>
+
+    <!-- Insight blue ocean -->
+    <section class="sec">
+      <div class="sec-head">
+        <span class="sec-num">A</span>
+        <span class="sec-title">El insight estratégico</span>
+        <span class="sec-aside">Blue ocean validado</span>
+      </div>
+      <div class="insight">
+        <p class="insight-quote">
+          Ningún operador B2C español ofrece auditoría online con IA como lead magnet. Hay <em>ventana de 6-12 meses</em> para inaugurar la categoría desde KUO Shield + Grupo Kuo 360.
+        </p>
+        <div class="insight-source">Análisis competencia 2026-05-06 · 7 búsquedas web + 4 web fetches · 22 fuentes públicas verificadas</div>
+      </div>
+      <p class="insight-context">
+        Investigación cualitativa cerrada sobre Verisure, Movistar Prosegur, Sector Alarm y ADT. <strong>El 63% de las quejas top-20 son fricción contractual</strong> (permanencia oculta de equipo a 36m, baja imposible &gt;30 días, cargos tras cancelación, comerciales agresivos puerta a puerta), no producto. <strong>El campo de batalla es contrato + servicio + transparencia</strong>, no hardware. KUO puede ganar aquí con menos inversión técnica y mayor diferenciación comercial.
+      </p>
+    </section>
+
+    <!-- 4 piezas -->
+    <section class="sec">
+      <div class="sec-head">
+        <span class="sec-num">B</span>
+        <span class="sec-title">Las 4 piezas construidas hoy</span>
+        <span class="sec-aside">Standalone · sin backend · navegables</span>
+      </div>
+      <div class="pieces-grid">
+
+        <div class="piece">
+          <div class="piece-num">01</div>
+          <div class="piece-title">Auditoría IA B2C · KUO Shield</div>
+          <p class="piece-desc">Funnel completo: landing → cuestionario 13 preguntas → análisis IA → informe personalizado con score 0-100, 5 vulnerabilidades específicas, 5 quick wins gratis y recomendaciones priorizadas. 4 perfiles demo (bajo/moderado/alto/crítico).</p>
+          <span class="piece-tag">B2C alarmas hogar</span>
+        </div>
+
+        <div class="piece">
+          <div class="piece-num">02</div>
+          <div class="piece-title">Auditoría IA B2B · Grupo Kuo 360</div>
+          <p class="piece-desc">Variante para Director de Seguridad / CISO. 20 preguntas técnicas. KUO Security Maturity Model (CMMI 1-5). 6 dimensiones evaluadas. Gap regulatorio (ENS / NIS2 / Ley 8/2011 PIC). Roadmap 24m. NDA estándar.</p>
+          <span class="piece-tag">B2B corporativo</span>
+        </div>
+
+        <div class="piece">
+          <div class="piece-num">03</div>
+          <div class="piece-title">Emails bienvenida + entrega</div>
+          <p class="piece-desc">4 mock-ups HTML responsive (B2C + B2B) compatibles Gmail/Outlook/Apple Mail. Refuerzan la promesa "sin venta agresiva" desde el primer email del funnel. Confidential ribbon + NDA en variante B2B.</p>
+          <span class="piece-tag">Funnel email completo</span>
+        </div>
+
+        <div class="piece">
+          <div class="piece-num">04</div>
+          <div class="piece-title">Comparador público · KUO vs competencia</div>
+          <p class="piece-desc">Página pública con 13 dimensiones cruzadas KUO vs Verisure / Prosegur / Sector Alarm / ADT. 22 fuentes públicas linkadas. Citas reales OCU + Trustpilot + elDiario.es. Garantía de errata 48h. Triple uso: SEO + arma comercial + PR.</p>
+          <span class="piece-tag">Activo de marca</span>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 10 promesas compactas -->
+    <section class="sec">
+      <div class="sec-head">
+        <span class="sec-num">C</span>
+        <span class="sec-title">Las 10 promesas KUO Shield</span>
+        <span class="sec-aside">Cada queja sectorial → una promesa nuestra</span>
+      </div>
+      <div class="promesas-strip">
+        <div class="promesa-mini"><div class="promesa-mini-num">01</div><div class="promesa-mini-title">Precio que no sube</div></div>
+        <div class="promesa-mini"><div class="promesa-mini-num">02</div><div class="promesa-mini-title">Sin permanencia oculta</div></div>
+        <div class="promesa-mini"><div class="promesa-mini-num">03</div><div class="promesa-mini-title">Baja en 7 días</div></div>
+        <div class="promesa-mini"><div class="promesa-mini-num">04</div><div class="promesa-mini-title">Cero cargos tras baja</div></div>
+        <div class="promesa-mini"><div class="promesa-mini-num">05</div><div class="promesa-mini-title">Auditoría IA primero</div></div>
+        <div class="promesa-mini"><div class="promesa-mini-num">06</div><div class="promesa-mini-title">Contrato 48h antes</div></div>
+        <div class="promesa-mini"><div class="promesa-mini-num">07</div><div class="promesa-mini-title">IVA incluido</div></div>
+        <div class="promesa-mini"><div class="promesa-mini-num">08</div><div class="promesa-mini-title">App con uptime público</div></div>
+        <div class="promesa-mini"><div class="promesa-mini-num">09</div><div class="promesa-mini-title">Cita técnica con SLA</div></div>
+        <div class="promesa-mini"><div class="promesa-mini-num">10</div><div class="promesa-mini-title">Acuda con tiempo medido</div></div>
+      </div>
+      <p class="insight-context" style="margin-top: 6px;">
+        Documentadas en `_research/01_alarmas_hogar/_argumentos-prioritarios.md`. Pendientes de validación operacional con Joan + Begoña + JADJ + Juan Antonio López antes de publicación pública.
+      </p>
+    </section>
+
+    <footer class="page-footer">
+      <span>Subproyecto 910 KUO Seguridad · Brief ejecutivo</span>
+      <span class="page-num">1 / 2</span>
+    </footer>
+
+  </div>
+
+  <!-- ============================================================
+       PÁGINA 2 · ROADMAP + DECISIONES + ROI + PRÓXIMOS PASOS
+       ============================================================ -->
+  <div class="page">
+
+    <header class="page-header">
+      <div class="page-header-brand">
+        <img src="isotipo-kuo.png" alt="Grupo Kuo" />
+        <div>
+          <div class="page-header-title">Subproyecto 910 KUO Seguridad</div>
+          <div class="page-header-sub">Brief ejecutivo · Joan Marquez Sotoca</div>
+        </div>
+      </div>
+      <div class="page-header-meta">
+        <div class="page-header-title">6 mayo 2026</div>
+        <div class="page-header-sub">Confidencial · Para Begoña Jausas + JADJ</div>
+      </div>
+    </header>
+
+    <!-- Roadmap -->
+    <section class="sec">
+      <div class="sec-head">
+        <span class="sec-num">D</span>
+        <span class="sec-title">Roadmap desde luz verde a lanzamiento</span>
+        <span class="sec-aside">14 semanas estimadas</span>
+      </div>
+      <div class="roadmap-grid">
+        <div class="roadmap-step"><div class="roadmap-step-week">Sem 1-2</div><div class="roadmap-step-name">Validación 10 promesas</div></div>
+        <div class="roadmap-step"><div class="roadmap-step-week">Sem 3</div><div class="roadmap-step-name">V02 con feedback equipo</div></div>
+        <div class="roadmap-step"><div class="roadmap-step-week">Sem 4-6</div><div class="roadmap-step-name">Brief MVP + arquitectura</div></div>
+        <div class="roadmap-step"><div class="roadmap-step-week">Sem 7-10</div><div class="roadmap-step-name">Desarrollo backend + LLM</div></div>
+        <div class="roadmap-step"><div class="roadmap-step-week">Sem 11-12</div><div class="roadmap-step-name">Testing 5 cuentas friendly</div></div>
+        <div class="roadmap-step"><div class="roadmap-step-week">Sem 13</div><div class="roadmap-step-name">Lanzamiento beta</div></div>
+        <div class="roadmap-step"><div class="roadmap-step-week">Sem 14+</div><div class="roadmap-step-name">Iteración + tráfico ads</div></div>
+      </div>
+    </section>
+
+    <!-- Decisiones -->
+    <section class="sec">
+      <div class="sec-head">
+        <span class="sec-num">E</span>
+        <span class="sec-title">Decisiones que necesitamos validar</span>
+        <span class="sec-aside">Por orden de prioridad</span>
+      </div>
+      <ol class="decisions-list">
+        <li>
+          <div class="decisions-title">Validar las 10 promesas KUO Shield operacionalmente</div>
+          <p class="decisions-meta">Owner: Joan + Begoña + JADJ + Juan Antonio López · Implica que las áreas operativas confirmen capacidad de cumplir cada promesa contractualmente. Sin esto no se puede lanzar el comparador público ni los anuncios.</p>
+          <span class="decisions-tag tag-blocker">Bloqueante</span>
+          <span class="decisions-tag">Plazo 2 sem</span>
+        </li>
+        <li>
+          <div class="decisions-title">Aprobación arranque MVP funcional + presupuesto</div>
+          <p class="decisions-meta">Owner: Begoña + JADJ · Implica luz verde a la fase de desarrollo backend con presupuesto estimado. Sin esto el funnel queda como prototipo navegable pero no captura leads reales.</p>
+          <span class="decisions-tag tag-blocker">Bloqueante</span>
+          <span class="decisions-tag">Plazo post-reunión equipo</span>
+        </li>
+        <li>
+          <div class="decisions-title">Naming definitivo del lead magnet</div>
+          <p class="decisions-meta">Owner: Joan + Begoña · Opciones: "Auditoría KUO Shield" · "KUO Security Check" · "Plan de Seguridad Hogar". Decisión rápida, no bloquea desarrollo pero sí marca-comunicación.</p>
+          <span class="decisions-tag">Plazo 1 sem</span>
+        </li>
+        <li>
+          <div class="decisions-title">Vertical primer piloto · B2C o B2B en paralelo</div>
+          <p class="decisions-meta">Owner: Joan + Begoña · Recomendación: B2C alarmas hogar primero (mayor volumen, test rápido) seguido de B2B 2-3 meses después con feedback aplicado. Alternativa: ambos en paralelo si presupuesto lo permite.</p>
+          <span class="decisions-tag">Plazo 1 sem</span>
+        </li>
+        <li>
+          <div class="decisions-title">Alianza Universidad de Salamanca para "KUO Security Maturity Model"</div>
+          <p class="decisions-meta">Owner: Joan · Implica colaboración formal con la Universidad para legitimar el marco propietario del lead magnet B2B. Refuerza credibilidad ante CISOs y operadores críticos.</p>
+          <span class="decisions-tag">Plazo 4 sem</span>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ROI -->
+    <section class="sec">
+      <div class="sec-head">
+        <span class="sec-num">F</span>
+        <span class="sec-title">Inversión y retorno estimado</span>
+        <span class="sec-aside">Orden de magnitud · 6 meses</span>
+      </div>
+      <div class="roi-grid">
+
+        <div class="roi-card">
+          <div class="roi-card-label">Inversión estimada</div>
+          <ul class="roi-list">
+            <li><span>V02 con feedback equipo</span><strong>2-4k €</strong></li>
+            <li><span>Backend + LLM + envío real</span><strong>8-15k €</strong></li>
+            <li><span>Marketing 3 meses (ads)</span><strong>5-15k €</strong></li>
+          </ul>
+          <div class="roi-total"><span>Total 6 meses</span><strong>15-35k €</strong></div>
+        </div>
+
+        <div class="roi-card dark">
+          <div class="roi-card-label">Retorno estimado</div>
+          <ul class="roi-list">
+            <li><span>Leads cualificados</span><strong>1.000-3.000</strong></li>
+            <li><span>CAC vs sector (200-450 €)</span><strong>&lt;100 €</strong></li>
+            <li><span>Nuevos clientes B2C 6m</span><strong>50-150</strong></li>
+          </ul>
+          <div class="roi-total"><span>Revenue 24m</span><strong>75-450k €</strong></div>
+        </div>
+
+      </div>
+      <p class="insight-context" style="margin-top: 6px;">
+        <strong>Plus no monetario:</strong> posicionamiento de marca · base SEO autoridad · activos reutilizables (10 promesas, comparador, framework Maturity Model) · oportunidad PR (primer auditor IA del sector). Cifras a refinar con dev team y equipo comercial.
+      </p>
+    </section>
+
+    <!-- Próximos pasos -->
+    <section class="sec">
+      <div class="sec-head">
+        <span class="sec-num">G</span>
+        <span class="sec-title">Próximos pasos inmediatos</span>
+        <span class="sec-aside">Mayo 2026</span>
+      </div>
+      <div class="next-grid">
+
+        <div class="next-card">
+          <div class="next-card-title">Sesión equipo · lunes 11-may</div>
+          <ul>
+            <li>Demo en vivo de los 4 prototipos (45 min)</li>
+            <li>Revisión de las 10 promesas y consenso operacional (30 min)</li>
+            <li>Decisión sobre arranque MVP + presupuesto (15 min)</li>
+            <li>Plan validación con Universidad Salamanca (10 min)</li>
+          </ul>
+        </div>
+
+        <div class="next-card">
+          <div class="next-card-title">Informe Begoña · viernes 8-may</div>
+          <ul>
+            <li>Avance subproyecto 910 documentado en sesion-log 2026-05-06</li>
+            <li>4 piezas navegables disponibles bajo petición</li>
+            <li>Decisión clave próxima: arranque MVP funcional</li>
+            <li>Bloqueante crítico activo: pricing oficial servicios seguridad</li>
+          </ul>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Contacto -->
+    <div class="contact-stripe">
+      <div>
+        <div class="contact-name">Joan Marquez Sotoca</div>
+        <div class="contact-email">j.marquez@kuospain.com</div>
+      </div>
+      <div class="contact-meta">
+        Subproyecto 910 KUO Seguridad<br />Grupo Kuo Spain · 6 mayo 2026
+      </div>
+    </div>
+
+    <footer class="page-footer">
+      <span>Subproyecto 910 KUO Seguridad · Brief ejecutivo</span>
+      <span class="page-num">2 / 2</span>
+    </footer>
+
+  </div>
+
+</div>
+
+</body>
+</html>
